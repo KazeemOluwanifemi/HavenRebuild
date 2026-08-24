@@ -9,7 +9,10 @@ export const signupController = async (req, res, next) => {
             throw new AppError("invalid input data", 422, validateData.error.flatten())
         }
         const newUser = await signupService(validateData.data)
-        res.status(201).json({ success: true, message: "user created successfully", data: newUser })
+        res.status(201).json({ success: true, 
+            message: "user created successfully",
+            data: newUser
+        })
     } catch (error) {
         next(error)
     }
