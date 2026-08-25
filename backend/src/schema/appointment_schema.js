@@ -9,7 +9,7 @@ export const appointmentSchema = z.object({
             message: "Appointment must be scheduled for a future date"
         }
     ),
-    type: z.string().trim().min(6, "appointment request type required"),
-    service: z.string().trim().min(10, "healthcare service type required"),
+    type: z.enum(["REQUEST", "CANCEL", "RESCHEDULE"]),
+    service: z.enum(["CONSULTATION", "IMMUNIZATION", "MEDICATION"]),
     userId: z.int().positive("a user is required")
 }) 
