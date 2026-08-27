@@ -57,9 +57,7 @@ export const loginController = async (req, res, next) => {
       );
     }
 
-    const { user, token } = await loginService(validateData.data);
-
-    res.cookie(COOKIE_NAME, token, getCookieOptions());
+    const { user, token } = await loginService(validateData.data, res);
 
     res.status(200).json({
       success: true,

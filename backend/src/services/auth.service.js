@@ -5,6 +5,7 @@ import prisma from "../../lib/prisma.js";
 import { Prisma } from "../generated/prisma/client.ts";
 import { AppError } from "./../utils/AppError.js";
 import { v4 as uuidv4 } from "uuid";
+import { generateCookies } from "../utils/cookies.js";
 
 const sanitizeUser = (user) => {
   const {
@@ -24,6 +25,7 @@ export const signupService = async ({
   lastName,
   email,
   password,
+  accountType,
 }) => {
   try {
     const salt = 12;
@@ -38,6 +40,7 @@ export const signupService = async ({
         firstName,
         lastName,
         email,
+        accountType,
         password: passwordHash,
         verificationToken,
         verificationTokenExpiry,
@@ -45,6 +48,7 @@ export const signupService = async ({
     });
     return sanitizeUser(newUser);
   } catch (error) {
+    console.error("Signup service error:", error);
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
         console.log(error.meta);
@@ -62,7 +66,7 @@ export const signupService = async ({
 };
 
 // login service
-export const loginService = async ({ email, password }) => {
+export const loginService = async ({ email, password }, res) => {
   try {
     const user = await prisma.user.findUnique({
       where: { email },
@@ -77,11 +81,7 @@ export const loginService = async ({ email, password }) => {
       throw new AppError("Invalid email or password", 401);
     }
 
-    const token = jwt.sign(
-      { id: user.id, email: user.email },
-      process.env.JWT_SECRET || "default_jwt_secret",
-      { expiresIn: "7d" },
-    );
+    const token = generateCookies(user.id, res);
 
     return {
       user: sanitizeUser(user),
@@ -180,10 +180,7 @@ export const resetPasswordService = async ({ token, password }) => {
       throw new AppError("Invalid or expired password reset token", 400);
     }
 
-    if (
-      user.resetTokenExpiry &&
-      new Date() > new Date(user.resetTokenExpiry)
-    ) {
+    if (user.resetTokenExpiry && new Date() > new Date(user.resetTokenExpiry)) {
       throw new AppError("Password reset token has expired", 400);
     }
 

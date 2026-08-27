@@ -11,11 +11,11 @@ model User {
   id   Int    @id @default(autoincrement())
   uuid String @unique @default(uuid()) @db.Uuid
 
-  firstName String
-  lastName  String
-  email     String @unique
-  password  String
-
+  firstName          String
+  lastName           String
+  email              String @unique
+  password           String
+  accountType        AccountType
   isEmailVerified    Boolean @default(false)
   isIdentityVerified Boolean @default(false)
   isActive           Boolean @default(true)
@@ -25,6 +25,8 @@ model User {
 
   resetToken       String?   @unique
   resetTokenExpiry DateTime?
+
+
 
   organizationMembers OrganizationMember[]
 
@@ -68,9 +70,10 @@ model Organization {
   address String?
   city    String?
   state   String?
-  logoUrl String?
+  // logoUrl String?
 
   isActive Boolean @default(true)
+  isIdentityVerified Boolean @default(false)
 
   organizationMembers OrganizationMember[]
 
@@ -84,11 +87,12 @@ model Organization {
 enum OrganizationType {
   EMPLOYER
   HMO
-  PROVIDER
+  HOSPITAL
 }
 
 enum OrganizationRole {
-  HEALTH_COORDINATOR
+  ORG_ADMIN
+  STAFF
   HMO_ADMIN
   HMO_OFFICER
   PROVIDER_ADMIN
@@ -99,4 +103,9 @@ enum MembershipStatus {
   ACTIVE
   PENDING
   SUSPENDED
+}
+
+enum AccountType {
+  PATIENT
+  ORGANIZATION
 }
