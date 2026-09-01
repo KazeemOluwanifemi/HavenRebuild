@@ -112,8 +112,11 @@ export const forgotPasswordController = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
+
       message: "password reset token generated successfully",
+
       data: result,
+
     });
   } catch (error) {
     next(error);
