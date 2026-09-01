@@ -29,7 +29,8 @@ model User {
 
 
   organizationMembers OrganizationMember[]
-
+  appointment Appointment[]
+  
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
