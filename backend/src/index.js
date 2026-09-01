@@ -20,6 +20,7 @@ app.use("/api/v1/organization", orgRoutes);
 app.use("/api/v1/patient", patientRoutes)
 
 app.use(errorHandler);
+
 const PORT = process.env.PORT || "8030";
 
 app.listen(PORT, () => {
