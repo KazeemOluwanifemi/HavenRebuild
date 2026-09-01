@@ -84,6 +84,41 @@ model Organization {
   @@map("organizations")
 }
 
+model Appointment {
+  id                      String                  @id @default(uuid())
+  hospitalId              Int
+  hmoId                   Int
+  scheduledAt             DateTime
+  appointmentStatus       AppointmentStatus       @default(PENDING)
+  type                    AppointmentRequestType 
+  service                 HealthcareService  
+
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime                @updatedAt
+
+  userId                  Int
+  user                    User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum AppointmentRequestType {
+  REQUEST
+  CANCEL
+  RESCHEDULE
+}
+
+enum HealthcareService {
+  CONSULTATION
+  IMMUNIZATION
+  MEDICATION
+}
+
 enum OrganizationType {
   EMPLOYER
   HMO
