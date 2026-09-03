@@ -46,6 +46,7 @@ export const signupService = async ({
         verificationTokenExpiry,
       },
     });
+    console.log("user data persisted and sanitized")
     return sanitizeUser(newUser);
   } catch (error) {
     console.error("Signup service error:", error);

@@ -26,6 +26,7 @@ const getCookieOptions = () => ({
 // signup
 export const signupController = async (req, res, next) => {
   try {
+    console.log("signup controller reached")
     const validateData = signUpSchema.safeParse(req.body);
     if (!validateData.success) {
       throw new AppError(
@@ -35,6 +36,7 @@ export const signupController = async (req, res, next) => {
       );
     }
     const newUser = await signupService(validateData.data);
+    console.log("signup service reached")
     res.status(201).json({
       success: true,
       message: "user created successfully",

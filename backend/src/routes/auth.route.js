@@ -16,3 +16,5 @@ authRoutes.post("/verify-email", verifyEmailController);
 authRoutes.post("/forgot-password", forgotPasswordController);
 authRoutes.post("/reset-password", resetPasswordController);
 authRoutes.post("/logout", logoutController);
+
+console.log("auth routes reached")
