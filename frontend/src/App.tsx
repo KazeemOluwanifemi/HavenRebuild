@@ -137,7 +137,9 @@ function DashboardView({
 
 function AppContent() {
   const { user, token, org } = useAuth();
-  const [authScreen, setAuthScreen] = useState('login');
+  const [authScreen, setAuthScreen] = useState(() =>
+    new URLSearchParams(window.location.search).has('token') ? 'verify' : 'login',
+  );
   const [activeView, setActiveView] = useState('');
 
   // Not logged in → show auth screens

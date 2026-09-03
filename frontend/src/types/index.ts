@@ -1,5 +1,5 @@
 // ===== Auth & User =====
-export type AccountType = 'PATIENT' | 'ORGANIZATION';
+export type AccountType = 'PATIENT' | 'ORGANIZATION' | 'MEMBER';
 export type OrgType = 'EMPLOYER' | 'HMO' | 'HOSPITAL';
 
 export interface User {
@@ -43,6 +43,17 @@ export interface Organization {
   state: string;
   type: OrgType;
   createdAt: string;
+}
+
+export interface WorkspaceMembership {
+  organizationId: number;
+  organizationUuid: string;
+  organizationName: string;
+  organizationType: OrgType;
+  role: OrgRole;
+  status: MemberStatus;
+  joinedAt: string;
+  details: Partial<Organization>;
 }
 
 export interface OrgMember {

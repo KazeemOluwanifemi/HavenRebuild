@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { orgApi, getErrorMessage } from '@/lib/api';
 import { Button, Card, CardBody, Alert, Spinner } from '@/components/ui';
-import type { Organization } from '@/types';
+import type { Organization, WorkspaceMembership } from '@/types';
 import { Building2, ArrowRight, Activity } from 'lucide-react';
 
 export function WorkspaceSelector() {
   const { user, setOrg, logout } = useAuth();
-  const [workspaces, setWorkspaces] = useState<Organization[]>([]);
+  const [workspaces, setWorkspaces] = useState<WorkspaceMembership[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -39,6 +39,21 @@ export function WorkspaceSelector() {
       default:
         return type;
     }
+  };
+
+  const selectWorkspace = (workspace: WorkspaceMembership) => {
+    setOrg({
+      id: workspace.organizationId,
+      uuid: workspace.organizationUuid,
+      name: workspace.organizationName,
+      type: workspace.organizationType,
+      email: workspace.details.email || '',
+      phone: workspace.details.phone || '',
+      address: workspace.details.address || '',
+      city: workspace.details.city || '',
+      state: workspace.details.state || '',
+      createdAt: workspace.details.createdAt || workspace.joinedAt,
+    });
   };
 
   return (
@@ -86,9 +101,9 @@ export function WorkspaceSelector() {
                 <div className="space-y-3">
                   {workspaces.map((ws) => (
                     <Card
-                      key={ws.id}
+                      key={ws.organizationId}
                       className="cursor-pointer transition hover:border-slate-400 hover:shadow-md"
-                      onClick={() => setOrg(ws)}
+                      onClick={() => selectWorkspace(ws)}
                     >
                       <CardBody className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
@@ -96,8 +111,10 @@ export function WorkspaceSelector() {
                             <Building2 className="h-6 w-6" />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-slate-900">{ws.name}</h3>
-                            <p className="text-sm text-slate-500">{orgTypeIcon(ws.type)} · {ws.email}</p>
+                            <h3 className="font-semibold text-slate-900">{ws.organizationName}</h3>
+                            <p className="text-sm text-slate-500">
+                              {orgTypeIcon(ws.organizationType)} · {ws.details.email || 'No email provided'}
+                            </p>
                           </div>
                         </div>
                         <ArrowRight className="h-5 w-5 text-slate-400" />

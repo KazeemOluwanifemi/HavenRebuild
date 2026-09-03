@@ -14,6 +14,7 @@ import type {
   Invitation,
   OrgMember,
   Organization,
+  WorkspaceMembership,
   PatientPrescription,
   PatientProfile,
   Prescription,
@@ -161,6 +162,7 @@ export const authApi = {
     email: string;
     accountType: AccountType;
     password: string;
+    invitationToken?: string;
   }) =>
     request<ApiResponse<User>>('/auth/signup', {
       method: 'POST',
@@ -187,8 +189,31 @@ export const authApi = {
 
 // ===== Organization API =====
 export const orgApi = {
+  verifyInvitation: (token: string) =>
+    request<ApiResponse<{
+      email: string;
+      role: string;
+      organization: Pick<Organization, 'id' | 'name' | 'type'>;
+    }>>(`/organization/invitations/verify/${encodeURIComponent(token)}`, {
+      auth: false,
+    }),
+
+  create: (body: {
+    name: string;
+    email: string;
+    phone: string;
+    address: string;
+    city: string;
+    state: string;
+    orgType: 'EMPLOYER' | 'HMO' | 'HOSPITAL';
+  }) =>
+    request<ApiResponse<Organization>>('/organization/create', {
+      method: 'POST',
+      body,
+    }),
+
   myWorkspaces: () =>
-    request<ApiResponse<Organization[]>>('/organization/my-workspaces'),
+    request<ApiResponse<WorkspaceMembership[]>>('/organization/my-workspaces'),
 
   get: (orgId: number) =>
     request<ApiResponse<Organization>>(`/organization/${orgId}`, { orgId }),

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { authApi, getErrorMessage } from '@/lib/api';
-import { Button, Input, Alert } from '@/components/ui';
-import type { AccountType } from '@/types';
+import { authApi, getErrorMessage, orgApi } from '@/lib/api';
+import { Button, Input, Alert, Select } from '@/components/ui';
+import type { AccountType, OrgType } from '@/types';
 import { Activity } from 'lucide-react';
 
 export function LoginScreen({ onNavigate }: { onNavigate: (screen: string) => void }) {
@@ -85,18 +85,20 @@ export function LoginScreen({ onNavigate }: { onNavigate: (screen: string) => vo
     </div>
   );
 }
-
 export function SignupScreen({ onNavigate }: { onNavigate: (screen: string) => void }) {
-  const { login } = useAuth();
+  const { login, setOrg } = useAuth();
+  const invitationToken = sessionStorage.getItem('haven_invitation_token');
+  const invitedEmail = sessionStorage.getItem('haven_invitation_email') || '';
+  const isInvited = Boolean(invitationToken);
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
-    email: '',
+    email: invitedEmail,
     password: '',
-    accountType: 'PATIENT' as AccountType,
-  orgName: '',
-    orgType: 'EMPLOYER' as string,
-  phone: '',
+    accountType: isInvited ? ('MEMBER' as AccountType) : ('PATIENT' as AccountType),
+    orgName: '',
+    orgType: 'HOSPITAL' as OrgType,
+    phone: '',
     address: '',
     city: '',
     state: '',
@@ -112,14 +114,29 @@ export function SignupScreen({ onNavigate }: { onNavigate: (screen: string) => v
     setLoading(true);
     try {
       await authApi.signup({
-        firstName: isOrg ? form.orgName : form.firstName,
-        lastName: isOrg ? '' : form.lastName,
+        firstName: form.firstName,
+        lastName: form.lastName,
         email: form.email,
         accountType: form.accountType,
         password: form.password,
+        invitationToken: invitationToken || undefined,
       });
-      // Auto-login after signup
       await login(form.email, form.password);
+      if (isInvited) {
+        sessionStorage.removeItem('haven_invitation_token');
+        sessionStorage.removeItem('haven_invitation_email');
+      } else if (isOrg) {
+        const organization = await orgApi.create({
+          name: form.orgName,
+          email: form.email,
+          phone: form.phone,
+          address: form.address,
+          city: form.city,
+          state: form.state,
+          orgType: form.orgType,
+        });
+        setOrg(organization.data);
+      }
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -141,7 +158,7 @@ export function SignupScreen({ onNavigate }: { onNavigate: (screen: string) => v
           {error && <div className="mb-4"><Alert>{error}</Alert></div>}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
+            {!isInvited && <div>
               <label className="mb-1.5 block text-sm font-medium text-slate-700">Account Type</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -167,30 +184,68 @@ export function SignupScreen({ onNavigate }: { onNavigate: (screen: string) => v
                   Organization
                 </button>
               </div>
-            </div>
+            </div>}
 
-            {isOrg ? (
+            <div className="grid grid-cols-2 gap-3">
               <Input
-                label="Organization Name"
-                value={form.orgName}
-                onChange={(e) => setForm({ ...form, orgName: e.target.value })}
+                label={isOrg ? 'Admin First Name' : 'First Name'}
+                value={form.firstName}
+                onChange={(e) => setForm({ ...form, firstName: e.target.value })}
                 required
               />
-            ) : (
-              <div className="grid grid-cols-2 gap-3">
+              <Input
+                label={isOrg ? 'Admin Last Name' : 'Last Name'}
+                value={form.lastName}
+                onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+                required
+              />
+            </div>
+
+            {isOrg && !isInvited && (
+              <>
                 <Input
-                  label="First Name"
-                  value={form.firstName}
-                  onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+                  label="Organization Name"
+                  value={form.orgName}
+                  onChange={(e) => setForm({ ...form, orgName: e.target.value })}
+                  required
+                />
+                <Select
+                  label="Organization Type"
+                  value={form.orgType}
+                  onChange={(e) => setForm({ ...form, orgType: e.target.value as OrgType })}
+                  required
+                >
+                  <option value="EMPLOYER">Employer</option>
+                  <option value="HMO">HMO</option>
+                  <option value="HOSPITAL">Hospital</option>
+                </Select>
+                <Input
+                  label="Phone"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   required
                 />
                 <Input
-                  label="Last Name"
-                  value={form.lastName}
-                  onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+                  label="Address"
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
                   required
                 />
-              </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input
+                    label="City"
+                    value={form.city}
+                    onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    required
+                  />
+                  <Input
+                    label="State"
+                    value={form.state}
+                    onChange={(e) => setForm({ ...form, state: e.target.value })}
+                    required
+                  />
+                </div>
+              </>
             )}
 
             <Input
@@ -224,11 +279,12 @@ export function SignupScreen({ onNavigate }: { onNavigate: (screen: string) => v
     </div>
   );
 }
-
 export function VerifyScreen({ onNavigate }: { onNavigate: (screen: string) => void }) {
   const { refreshUser } = useAuth();
   const [mode, setMode] = useState<'verify' | 'invite'>('verify');
-  const [token, setToken] = useState('');
+  const [token, setToken] = useState(() =>
+    new URLSearchParams(window.location.search).get('token') || '',
+  );
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -245,8 +301,10 @@ export function VerifyScreen({ onNavigate }: { onNavigate: (screen: string) => v
         refreshUser(res.data);
         setSuccess('Email verified successfully! You can now sign in.');
       } else {
-        const res = await orgApi_acceptInvitation(token);
-        setSuccess(`Invitation accepted! You are now a member (role: ${res.data.role}). Please sign in.`);
+        const res = await orgApi.verifyInvitation(token.trim());
+        sessionStorage.setItem('haven_invitation_token', token.trim());
+        sessionStorage.setItem('haven_invitation_email', res.data.email);
+        onNavigate('signup');
       }
     } catch (err) {
       setError(getErrorMessage(err));
@@ -321,8 +379,3 @@ export function VerifyScreen({ onNavigate }: { onNavigate: (screen: string) => v
   );
 }
 
-// Wrapper to avoid circular import
-import { orgApi } from '@/lib/api';
-async function orgApi_acceptInvitation(token: string) {
-  return orgApi.acceptInvitation({ token });
-}
