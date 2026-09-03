@@ -1,5 +1,5 @@
 import { z } from "zod";
-const AccountType = ["PATIENT", "ORGANIZATION"];
+const AccountType = ["PATIENT", "ORGANIZATION", "MEMBER"];
 
 const specialCharRegex = /[!@#$%^&*()_\-+=\[\]{};:'"\\|,.<>/?`~]/;
 
@@ -25,6 +25,7 @@ export const signUpSchema = z.object({
   email: z.string().email("Invalid email address"),
   accountType: z.enum(AccountType),
   password: passwordValidation,
+  invitationToken: z.string().trim().min(1).optional(),
 });
 
 export const loginSchema = z.object({

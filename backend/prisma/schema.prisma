@@ -383,4 +383,5 @@ enum MembershipStatus {
 enum AccountType {
   PATIENT
   ORGANIZATION
+  MEMBER
 }

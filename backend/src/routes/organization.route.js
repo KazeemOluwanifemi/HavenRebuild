@@ -10,11 +10,14 @@ import {
   acceptInvitationController,
   listOrgInvitationsController,
   revokeInvitationController,
+  verifyInvitationController,
 } from "../controllers/invitation.controller.js";
 import { checkAuth } from "../middleware/auth.middleware.js";
 import { requireOrgRole } from "../middleware/rbac.middleware.js";
 
 export const orgRoutes = express.Router();
+
+orgRoutes.get("/invitations/verify/:token", verifyInvitationController);
 
 const adminRoles = ["ORG_ADMIN", "HMO_ADMIN", "PROVIDER_ADMIN"];
 

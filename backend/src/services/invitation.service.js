@@ -64,7 +64,7 @@ export const inviteStaffService = async ({ organizationId, email, role }) => {
 
   // Construct invite URL (configured via FRONTEND_URL or default)
   const baseUrl = process.env.FRONTEND_URL || "http://localhost:3000";
-  const inviteUrl = `${baseUrl}/accept-invitation?token=${token}`;
+  const inviteUrl = `${baseUrl}/?token=${token}`;
 
   // Send invitation email via Brevo
   await sendStaffInvitationEmail(normalizedEmail, organization.name, role, inviteUrl);
@@ -75,6 +75,33 @@ export const inviteStaffService = async ({ organizationId, email, role }) => {
     role: invitation.role,
     expiresAt: invitation.expiresAt,
     status: invitation.status,
+  };
+};
+
+/**
+ * Verify an invitation before the recipient creates an account.
+ */
+export const verifyInvitationService = async (token) => {
+  const invitation = await prisma.organizationInvitation.findUnique({
+    where: { token },
+    include: { organization: true },
+  });
+
+  if (!invitation || invitation.status !== "PENDING") {
+    throw new AppError("Invalid or already used invitation", 400);
+  }
+  if (new Date() > new Date(invitation.expiresAt)) {
+    throw new AppError("Invitation token has expired", 400);
+  }
+
+  return {
+    email: invitation.email,
+    role: invitation.role,
+    organization: {
+      id: invitation.organization.id,
+      name: invitation.organization.name,
+      type: invitation.organization.type,
+    },
   };
 };
 

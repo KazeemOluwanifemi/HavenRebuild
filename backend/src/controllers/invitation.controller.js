@@ -8,7 +8,17 @@ import {
   acceptInvitationService,
   listOrgInvitationsService,
   revokeInvitationService,
+  verifyInvitationService,
 } from "../services/invitation.service.js";
+
+export const verifyInvitationController = async (req, res, next) => {
+  try {
+    const result = await verifyInvitationService(req.params.token);
+    res.status(200).json({ success: true, data: result });
+  } catch (error) {
+    next(error);
+  }
+};
 
 /**
  * Send staff invitation (Admin only)

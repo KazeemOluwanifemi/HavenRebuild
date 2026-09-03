@@ -6,6 +6,7 @@ import { Prisma } from "../generated/prisma/client.ts";
 import { AppError } from "./../utils/AppError.js";
 import { v4 as uuidv4 } from "uuid";
 import { generateCookies } from "../utils/cookies.js";
+import { sendVerificationEmail } from "../../email/email.js";
 
 const sanitizeUser = (user) => {
   const {
@@ -26,8 +27,31 @@ export const signupService = async ({
   email,
   password,
   accountType,
+  invitationToken,
 }) => {
   try {
+    const normalizedEmail = email.toLowerCase().trim();
+    let invitation;
+
+    if (invitationToken) {
+      invitation = await prisma.organizationInvitation.findUnique({
+        where: { token: invitationToken },
+      });
+
+      if (!invitation || invitation.status !== "PENDING") {
+        throw new AppError("Invalid or already used invitation", 400);
+      }
+      if (new Date() > new Date(invitation.expiresAt)) {
+        throw new AppError("Invitation token has expired", 400);
+      }
+      if (invitation.email.toLowerCase() !== normalizedEmail) {
+        throw new AppError("Use the email address that received the invitation", 403);
+      }
+      if (accountType !== "MEMBER") {
+        throw new AppError("Invited users must create a member account", 400);
+      }
+    }
+
     const salt = 12;
     const passwordHash = await bcrypt.hash(password, salt);
     const verificationToken = String(
@@ -39,13 +63,34 @@ export const signupService = async ({
         uuid: uuidv4(),
         firstName,
         lastName,
-        email,
+        email: normalizedEmail,
         accountType,
         password: passwordHash,
         verificationToken,
         verificationTokenExpiry,
       },
     });
+
+    if (invitation) {
+      await prisma.$transaction([
+        prisma.organizationMember.create({
+          data: {
+            userId: newUser.id,
+            organizationId: invitation.organizationId,
+            role: invitation.role,
+            status: "ACTIVE",
+          },
+        }),
+        prisma.organizationInvitation.update({
+          where: { id: invitation.id },
+          data: { status: "ACCEPTED" },
+        }),
+      ]);
+    }
+
+    const userName = `${newUser.firstName} ${newUser.lastName}`.trim();
+    await sendVerificationEmail(userName, newUser.email, verificationToken);
+
     console.log("user data persisted and sanitized")
     return sanitizeUser(newUser);
   } catch (error) {
