@@ -1,3 +1,4 @@
+import jwt from "jsonwebtoken";
 import { AppError } from "../utils/AppError.js";
 import {
   inviteStaffSchema,
@@ -5,6 +6,7 @@ import {
 } from "../schema/invitation.schema.js";
 import {
   inviteStaffService,
+  getInvitationDetailsService,
   acceptInvitationService,
   listOrgInvitationsService,
   revokeInvitationService,
@@ -39,25 +41,65 @@ export const inviteStaffController = async (req, res, next) => {
 };
 
 /**
- * Accept staff invitation (Authenticated user)
+ * Get invitation details for public acceptance view
+ */
+export const getInvitationDetailsController = async (req, res, next) => {
+  try {
+    const token = req.params.token || req.query.token;
+    if (!token) {
+      throw new AppError("Invitation token is required", 400);
+    }
+
+    const details = await getInvitationDetailsService(token);
+
+    res.status(200).json({
+      success: true,
+      data: details,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Accept staff invitation and set password / join organization workspace
  */
 export const acceptInvitationController = async (req, res, next) => {
   try {
-    const userId = req.user.userId;
     const validatedData = acceptInvitationSchema.safeParse(req.body);
 
     if (!validatedData.success) {
       throw new AppError("Invalid input data", 422, validatedData.error.flatten());
     }
 
-    const result = await acceptInvitationService({
-      token: validatedData.data.token,
-      userId,
-    });
+    // Optional user ID from token if authenticated
+    let userId = null;
+    const authHeader = req.headers.authorization;
+    const cookieToken = req.cookies?.token;
+    const rawToken = cookieToken || (authHeader?.startsWith("Bearer ") ? authHeader.split(" ")[1] : null);
+    if (rawToken) {
+      try {
+        const decoded = jwt.verify(rawToken, process.env.JWT_SECRET);
+        userId = decoded.userId;
+      } catch {
+        // Ignore invalid session token
+      }
+    }
+
+    const result = await acceptInvitationService(
+      {
+        token: validatedData.data.token,
+        password: validatedData.data.password,
+        firstName: validatedData.data.firstName,
+        lastName: validatedData.data.lastName,
+        userId,
+      },
+      res
+    );
 
     res.status(200).json({
       success: true,
-      message: "Invitation accepted successfully. You have joined the workspace.",
+      message: "Invitation accepted successfully. Welcome to your organization workspace!",
       data: result,
     });
   } catch (error) {

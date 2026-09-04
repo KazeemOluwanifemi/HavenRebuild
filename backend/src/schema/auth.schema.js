@@ -37,6 +37,10 @@ export const verifyEmailSchema = z.object({
   email: z.string().email("Invalid email address").optional(),
 });
 
+export const resendVerificationSchema = z.object({
+  email: z.string().trim().email("Invalid email address"),
+});
+
 export const forgotPasswordSchema = z.object({
   email: z.string().email("Invalid email address"),
 });

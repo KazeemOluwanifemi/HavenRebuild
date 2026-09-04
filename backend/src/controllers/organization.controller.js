@@ -5,6 +5,7 @@ import {
   getUserWorkspacesService,
   getOrganizationDetailsService,
   getOrganizationMembersService,
+  leaveOrganizationService,
 } from "../services/organization.service.js";
 
 /**
@@ -77,6 +78,25 @@ export const getOrganizationMembersController = async (req, res, next) => {
     res.status(200).json({
       success: true,
       data: members,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Leave an organization workspace
+ */
+export const leaveOrganizationController = async (req, res, next) => {
+  try {
+    const userId = req.user.userId;
+    const organizationId = req.organizationId;
+    const result = await leaveOrganizationService(userId, organizationId);
+
+    res.status(200).json({
+      success: true,
+      message: result.message,
+      data: result,
     });
   } catch (error) {
     next(error);

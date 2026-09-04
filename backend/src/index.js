@@ -1,6 +1,9 @@
 import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
+import cors from "cors";
+import { pinoHttp } from "pino-http";
+import { logger } from "./config/logger.js";
 import { authRoutes } from "./routes/auth.route.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import { orgRoutes } from "./routes/organization.route.js";
@@ -10,6 +13,22 @@ import { hmoRoutes } from "./routes/hmo.route.js";
 import { clinicalRoutes } from "./routes/clinical.route.js";
 
 const app = express();
+
+app.use(pinoHttp({ logger }));
+
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      process.env.FRONTEND_URL,
+    ].filter(Boolean),
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-organization-id"],
+  }),
+);
+
 app.use(express.json());
 app.use(cookieParser());
 

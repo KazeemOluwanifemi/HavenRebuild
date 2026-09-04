@@ -4,9 +4,17 @@ import {
   getPatientProfileController,
   getPatientPrescriptionsController,
 } from "../controllers/patient-portal.controller.js";
+import {
+  verifyPatientActivationController,
+  activatePatientAccountController,
+} from "../controllers/patient-management.controller.js";
 import { checkAuth } from "../middleware/auth.middleware.js";
 
 export const patientRoutes = express.Router();
+
+// Public patient activation endpoints
+patientRoutes.get("/activate/verify", verifyPatientActivationController);
+patientRoutes.post("/activate", activatePatientAccountController);
 
 // Existing Appointment Endpoints (Constraint #2: Preserved intact)
 patientRoutes.post("/request-appointment", appointmentController);

@@ -12,6 +12,7 @@ import {
 } from "../controllers/hmo.controller.js";
 import { checkAuth } from "../middleware/auth.middleware.js";
 import { requireOrgRole } from "../middleware/rbac.middleware.js";
+import { hmoEnrollmentLimiter } from "../middleware/rate-limit.middleware.js";
 
 export const hmoRoutes = express.Router();
 
@@ -24,14 +25,14 @@ hmoRoutes.post(
   "/:hmoId/plans",
   checkAuth,
   requireOrgRole(hmoAdminRoles),
-  createHmoPlanController
+  createHmoPlanController,
 );
 
 hmoRoutes.get(
   "/:hmoId/plans",
   checkAuth,
   requireOrgRole(),
-  listHmoPlansController
+  listHmoPlansController,
 );
 
 // 2. Employer-HMO Partnerships
@@ -39,21 +40,21 @@ hmoRoutes.post(
   "/:hmoId/employers/connect",
   checkAuth,
   requireOrgRole(hmoAdminRoles),
-  requestEmployerPartnershipController
+  requestEmployerPartnershipController,
 );
 
 hmoRoutes.post(
   "/:employerId/partnerships/:partnershipId/respond",
   checkAuth,
   requireOrgRole(employerAdminRoles),
-  respondEmployerPartnershipController
+  respondEmployerPartnershipController,
 );
 
 hmoRoutes.get(
   "/:orgId/partnerships",
   checkAuth,
   requireOrgRole(),
-  listPartnershipsController
+  listPartnershipsController,
 );
 
 // 3. HMO Provider Network
@@ -61,14 +62,14 @@ hmoRoutes.post(
   "/:hmoId/providers/connect",
   checkAuth,
   requireOrgRole(hmoAdminRoles),
-  connectProviderController
+  connectProviderController,
 );
 
 hmoRoutes.get(
   "/:hmoId/providers",
   checkAuth,
   requireOrgRole(),
-  listHmoProvidersController
+  listHmoProvidersController,
 );
 
 // 4. HMO Enrollments
@@ -76,12 +77,13 @@ hmoRoutes.post(
   "/:hmoId/enrollments",
   checkAuth,
   requireOrgRole(hmoStaffRoles),
-  enrollPatientController
+  hmoEnrollmentLimiter,
+  enrollPatientController,
 );
 
 hmoRoutes.get(
   "/:hmoId/enrollments",
   checkAuth,
   requireOrgRole(hmoStaffRoles),
-  listHmoEnrollmentsController
+  listHmoEnrollmentsController,
 );

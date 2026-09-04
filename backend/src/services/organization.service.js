@@ -7,7 +7,7 @@ import { v4 as uuidv4 } from "uuid";
  */
 export const createOrganizationService = async (
   userId,
-  { name, email, phone, address, city, state, orgType }
+  { name, email, phone, address, city, state, orgType },
 ) => {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new AppError("Unauthorized: User not found", 401);
@@ -126,4 +126,61 @@ export const getOrganizationMembersService = async (organizationId) => {
     },
     orderBy: { createdAt: "asc" },
   });
+};
+
+/**
+ * Allow an authenticated user to leave an organization workspace
+ */
+export const leaveOrganizationService = async (userId, organizationId) => {
+  const member = await prisma.organizationMember.findUnique({
+    where: {
+      userId_organizationId: {
+        userId,
+        organizationId,
+      },
+    },
+    include: {
+      organization: true,
+    },
+  });
+
+  if (!member) {
+    throw new AppError(
+      "You are not an active member of this organization",
+      404,
+    );
+  }
+
+  // Prevent sole admin from abandoning the workspace
+  const adminRoles = ["ORG_ADMIN", "PROVIDER_ADMIN", "HMO_ADMIN"];
+  if (adminRoles.includes(member.role)) {
+    const adminCount = await prisma.organizationMember.count({
+      where: {
+        organizationId,
+        role: { in: adminRoles },
+        status: "ACTIVE",
+      },
+    });
+
+    if (adminCount <= 1) {
+      throw new AppError(
+        "You are the sole administrator of this organization. Please invite or assign another administrator before leaving.",
+        400,
+      );
+    }
+  }
+
+  await prisma.organizationMember.delete({
+    where: {
+      userId_organizationId: {
+        userId,
+        organizationId,
+      },
+    },
+  });
+
+  return {
+    message: `You have successfully left ${member.organization.name}`,
+    organizationId,
+  };
 };

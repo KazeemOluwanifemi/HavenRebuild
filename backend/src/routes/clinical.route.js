@@ -7,6 +7,10 @@ import {
 } from "../controllers/clinical.controller.js";
 import { checkAuth } from "../middleware/auth.middleware.js";
 import { requireOrgRole } from "../middleware/rbac.middleware.js";
+import {
+  eligibilityCheckLimiter,
+  prescriptionLimiter,
+} from "../middleware/rate-limit.middleware.js";
 
 export const clinicalRoutes = express.Router();
 
@@ -17,7 +21,8 @@ const clinicalStaffRoles = ["DOCTOR", "PROVIDER_ADMIN", "STAFF"];
 clinicalRoutes.post(
   "/eligibility-check",
   checkAuth,
-  checkHmoEligibilityController
+  eligibilityCheckLimiter,
+  checkHmoEligibilityController,
 );
 
 // 2. Clinical Diagnosis for an Appointment
@@ -25,7 +30,7 @@ clinicalRoutes.post(
   "/appointments/:appointmentId/diagnosis",
   checkAuth,
   requireOrgRole(doctorRoles),
-  createDiagnosisController
+  createDiagnosisController,
 );
 
 // 3. Secure Prescription with Secondary Credential Verification
@@ -33,7 +38,8 @@ clinicalRoutes.post(
   "/appointments/:appointmentId/prescription",
   checkAuth,
   requireOrgRole(["DOCTOR", "PROVIDER_ADMIN"]),
-  createPrescriptionController
+  prescriptionLimiter,
+  createPrescriptionController,
 );
 
 // 4. Clinical Summary of an Appointment
@@ -41,5 +47,5 @@ clinicalRoutes.get(
   "/appointments/:appointmentId/summary",
   checkAuth,
   requireOrgRole(clinicalStaffRoles),
-  getAppointmentClinicalSummaryController
+  getAppointmentClinicalSummaryController,
 );

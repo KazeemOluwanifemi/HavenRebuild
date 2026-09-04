@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareVia — Clinical Precision Design System & 15 Healthcare Coordination Variations</title>
+  <!-- Google Fonts: Public Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Clinical Precision Palette */
+      --surface: #f8f9ff;
+      --surface-dim: #cbdbf5;
+      --surface-bright: #f8f9ff;
+      --surface-container-lowest: #ffffff;
+      --surface-container-low: #eff4ff;
+      --surface-container: #e5eeff;
+      --surface-container-high: #dce9ff;
+      --surface-container-highest: #d3e4fe;
+      --on-surface: #0b1c30;
+      --on-surface-variant: #424751;
+      --inverse-surface: #213145;
+      --inverse-on-surface: #eaf1ff;
+      --outline: #737783;
+      --outline-variant: #c2c6d3;
+      --surface-tint: #255dad;
+      --primary: #00346f;
+      --on-primary: #ffffff;
+      --primary-container: #004a99;
+      --on-primary-container: #9bbdff;
+      --inverse-primary: #abc7ff;
+      --secondary: #006a61;
+      --on-secondary: #ffffff;
+      --secondary-container: #86f2e4;
+      --on-secondary-container: #006f66;
+      --tertiary: #323537;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #494c4e;
+      --on-tertiary-container: #babcbe;
+      --error: #ba1a1a;
+      --on-error: #ffffff;
+      --error-container: #ffdad6;
+      --on-error-container: #93000a;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --primary-fixed: #d7e2ff;
+      --primary-fixed-dim: #abc7ff;
+      --on-primary-fixed: #001b3f;
+      --on-primary-fixed-variant: #00458f;
+      --secondary-fixed: #89f5e7;
+      --secondary-fixed-dim: #6bd8cb;
+      --on-secondary-fixed: #00201d;
+      --on-secondary-fixed-variant: #005049;
+      --tertiary-fixed: #e0e3e5;
+      --tertiary-fixed-dim: #c4c7c9;
+      --on-tertiary-fixed: #191c1e;
+      --on-tertiary-fixed-variant: #444749;
+      --background: #f8f9ff;
+      --on-background: #0b1c30;
+      --surface-variant: #d3e4fe;
+
+      /* Spacing & Radii */
+      --radius-sm: 0.125rem;
+      --radius: 0.25rem;
+      --radius-md: 0.375rem;
+      --radius-lg: 0.5rem;
+      --radius-xl: 0.75rem;
+      --radius-full: 9999px;
+
+      --sidebar-width: 260px;
+      --gutter-base: 1.5rem;
+      --container-max: 1440px;
+
+      /* Typography */
+      --font-display: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Inter', monospace, sans-serif;
+      --font-data: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #0b1524;
+      color: var(--on-surface);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Master Top Shell */
+    .master-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #071322;
+      border-bottom: 1px solid rgba(194, 198, 211, 0.2);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary-container), var(--secondary));
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 2px 8px rgba(0, 74, 153, 0.4);
+    }
+
+    .brand-title {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      color: var(--on-primary-container);
+      font-size: 11px;
+      font-family: var(--font-data);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Navigation & Controls */
+    .showcase-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .var-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 4px 10px;
+    }
+
+    .var-select-wrap label {
+      color: #a3b8cc;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .var-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      padding: 4px 0;
+      max-width: 380px;
+    }
+
+    .var-select option {
+      background: #0e1e33;
+      color: #ffffff;
+    }
+
+    /* Device Toggles */
+    .viewport-toggles {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .vp-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vp-btn.active {
+      background: var(--primary-container);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 74, 153, 0.4);
+    }
+
+    .vp-btn:hover:not(.active) {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Info Ribbon */
+    .design-meta-bar {
+      background: #0d1e34;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-badge {
+      font-family: var(--font-data);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--radius-xl);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-primary { background: rgba(0, 74, 153, 0.35); color: #abc7ff; border: 1px solid rgba(171, 199, 255, 0.3); }
+    .badge-teal { background: rgba(0, 106, 97, 0.35); color: #86f2e4; border: 1px solid rgba(134, 242, 228, 0.3); }
+    .badge-amber { background: rgba(180, 83, 9, 0.25); color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.3); }
+
+    /* Canvas Area */
+    .showcase-stage {
+      padding: 32px 24px 80px;
+      display: flex;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 10%, #10233b 0%, #08111e 100%);
+      min-height: calc(100vh - 120px);
+    }
+
+    .stage-container {
+      width: 100%;
+      max-width: 1540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Device Frames */
+    .frame-wrapper {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      display: none;
+    }
+
+    .frame-wrapper.active {
+      display: block;
+    }
+
+    /* Desktop Simulation Frame */
+    .desktop-frame {
+      width: 100%;
+      max-width: 1440px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Tablet Simulation Frame (768px iPad style) */
+    .tablet-frame-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tablet-device {
+      width: 820px;
+      min-height: 1024px;
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Mobile Simulation Frame (390px iPhone style) */
+    .mobile-frame-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-device {
+      width: 390px;
+      min-height: 844px;
+      background: var(--surface);
+      border-radius: 44px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 0 10px #0f172a, 0 0 0 12px #334155;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .device-notch {
+      width: 140px;
+      height: 24px;
+      background: #0f172a;
+      margin: 0 auto;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      position: relative;
+      z-index: 50;
+    }
+
+    .device-speaker {
+      width: 48px;
+      height: 4px;
+      background: #334155;
+      border-radius: 2px;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Device Label */
+    .device-header-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #94a3b8;
+      font-size: 11px;
+      font-family: var(--font-data);
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       CLINICAL PRECISION ATOMIC SYSTEM & COMPONENT STYLES
+       ============================================================ */
+
+    /* Typography Utilities */
+    .display-lg { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 38px; letter-spacing: -0.02em; }
+    .headline-md { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 28px; letter-spacing: -0.01em; }
+    .headline-sm { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 24px; }
+    .body-lg { font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 22px; }
+    .body-md { font-family: var(--font-body); font-size: 13.5px; font-weight: 400; line-height: 19px; }
+    .body-sm { font-family: var(--font-body); font-size: 12px; font-weight: 400; line-height: 16px; }
+    .label-caps { font-family: var(--font-data); font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .data-tabular { font-family: var(--font-data); font-size: 13.5px; font-weight: 500; line-height: 18px; font-variant-numeric: tabular-nums; }
+
+    /* Surface & Containers */
+    .bg-surface { background-color: var(--surface); }
+    .bg-lowest { background-color: var(--surface-container-lowest); }
+    .bg-low { background-color: var(--surface-container-low); }
+    .bg-container { background-color: var(--surface-container); }
+    .bg-primary { background-color: var(--primary); color: var(--on-primary); }
+    .bg-primary-container { background-color: var(--primary-container); color: var(--on-primary); }
+
+    /* Border & Outline */
+    .border-subtle { border: 1px solid #e2e8f0; }
+    .border-variant { border: 1px solid var(--outline-variant); }
+    .border-b-subtle { border-bottom: 1px solid #e2e8f0; }
+    .border-t-subtle { border-top: 1px solid #e2e8f0; }
+    .border-r-subtle { border-right: 1px solid #e2e8f0; }
+
+    /* Radii */
+    .rounded-sm { border-radius: var(--radius-sm); }
+    .rounded-default { border-radius: var(--radius); }
+    .rounded-md { border-radius: var(--radius-md); }
+    .rounded-lg { border-radius: var(--radius-lg); }
+    .rounded-xl { border-radius: var(--radius-xl); }
+    .rounded-full { border-radius: var(--radius-full); }
+
+    /* Shadows (Tonal Layering & Ambient Shadows) */
+    .shadow-level-1 {
+      box-shadow: 0 1px 3px rgba(11, 28, 48, 0.04), 0 1px 2px rgba(11, 28, 48, 0.02);
+    }
+    .shadow-level-2 {
+      box-shadow: 0 8px 16px -4px rgba(11, 28, 48, 0.08), 0 2px 6px -1px rgba(11, 28, 48, 0.04);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-teal {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+    .btn-teal:hover {
+      background-color: #00554e;
+    }
+
+    .btn-danger {
+      background-color: var(--error);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Status Badges */
+    .badge {
+      font-family: var(--font-data);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-xl);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-enrolled, .badge-active, .badge-success {
+      background-color: rgba(0, 106, 97, 0.1);
+      color: var(--secondary);
+      border: 1px solid rgba(0, 106, 97, 0.2);
+    }
+
+    .badge-pending {
+      background-color: rgba(180, 83, 9, 0.1);
+      color: var(--warning);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+    }
+
+    .badge-suspended, .badge-critical, .badge-error {
+      background-color: rgba(186, 26, 26, 0.1);
+      color: var(--error);
+      border: 1px solid rgba(186, 26, 26, 0.2);
+    }
+
+    .badge-neutral {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-container-lowest);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(11, 28, 48, 0.04);
+      padding: 16px;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-data);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 14px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: #f4f8ff;
+    }
+
+    /* Layout Shells for Variations */
+    .variation-desktop-layout {
+      display: flex;
+      min-height: 720px;
+      width: 100%;
+      background-color: var(--surface);
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar-desktop {
+      width: var(--sidebar-width);
+      background-color: var(--primary);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      background-color: #002856;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-org-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .sidebar-org-type {
+      font-size: 10px;
+      font-family: var(--font-data);
+      color: var(--on-primary-container);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      padding: 16px 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-section-title {
+      font-family: var(--font-data);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7ba3d4;
+      padding: 12px 10px 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      color: #d1e2f7;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--secondary-container);
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.85;
+    }
+
+    /* Main Area (Desktop) */
+    .main-area-desktop {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-y: auto;
+    }
+
+    .top-nav-desktop {
+      height: 56px;
+      background-color: var(--surface-container-lowest);
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 6px 12px 6px 32px;
+      font-size: 12.5px;
+      color: var(--on-surface);
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-container);
+      box-shadow: 0 0 0 3px rgba(0, 74, 153, 0.12);
+      background: #ffffff;
+    }
+
+    .search-icon-pos {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+    }
+
+    .content-canvas {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: var(--container-max);
+    }
+
+    /* Persistent Patient Context Bar (Key Research Insight) */
+    .patient-context-banner {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(11, 28, 48, 0.04);
+    }
+
+    .patient-info-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .patient-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--surface-container-high);
+      border-radius: var(--radius-full);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .patient-meta-grid {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 12.5px;
+    }
+
+    .patient-meta-item strong {
+      display: block;
+      font-size: 11px;
+      font-family: var(--font-data);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive Tablet Layout (820px iPad) */
+    .tablet-shell {
+      display: flex;
+      min-height: 1024px;
+      background: var(--surface);
+    }
+
+    .tablet-sidebar {
+      width: 68px;
+      background: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .tablet-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      color: #bcd4f2;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .tablet-icon-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .tablet-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Responsive Mobile Layout (390px iPhone) */
+    .mobile-shell {
+      display: flex;
+      flex-direction: column;
+      height: 820px;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .mobile-top-bar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mobile-top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-content-scroll {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 74px; /* for bottom nav */
+    }
+
+    .mobile-bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-bottom: 6px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      z-index: 40;
+    }
+
+    .mobile-nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 10px;
+      font-family: var(--font-data);
+      font-weight: 600;
+    }
+
+    .mobile-nav-tab.active {
+      color: var(--primary);
+    }
+
+    /* Micro Metric Cards */
+    .metric-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-label {
+      color: var(--on-surface-variant);
+      font-family: var(--font-data);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .metric-trend {
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-data);
+    }
+
+    .trend-up { color: var(--secondary); font-weight: 600; }
+    .trend-down { color: var(--error); font-weight: 600; }
+
+    /* All 15 Variations Container Visibility */
+    .variation-block {
+      display: none;
+      width: 100%;
+    }
+
+    .variation-block.active {
+      display: block;
+    }
+
+    /* Split Column Grids */
+    .grid-2col { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .grid-3col { display: grid; grid-template-columns: 1.2fr 2fr 1.2fr; gap: 16px; }
+    .grid-equal-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* Form Fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-family: var(--font-data);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .form-input, .form-select {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 7px 11px;
+      font-size: 13px;
+      color: var(--on-surface);
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 74, 153, 0.12);
+    }
+
+    /* Modal / Drawer Overlay Simulation */
+    .side-drawer-sim {
+      background: #ffffff;
+      border-left: 1px solid #e2e8f0;
+      box-shadow: -4px 0 16px rgba(0, 0, 0, 0.06);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* SVG icon helpers */
+    .icon-svg {
+      display: inline-block;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       TOP MASTER SHOWCASE HEADER & VARIATION SWITCHER
+       ============================================================ -->
+  <header class="master-header">
+    <div class="brand-section">
+      <div class="brand-logo">CV</div>
+      <div>
+        <div class="brand-title">CareVia Healthcare Coordination</div>
+        <div class="brand-sub">Clinical Precision Design System — 15 Distinct Domain Variations</div>
+      </div>
+    </div>
+
+    <div class="showcase-controls">
+      <div class="var-select-wrap">
+        <label for="varSelector">Design Variation:</label>
+        <select id="varSelector" class="var-select" onchange="switchVariation(this.value)">
+          <option value="1">Var 1: Clinical Command Center & Triage Queue (Provider)</option>
+          <option value="2">Var 2: HMO Prior-Authorization & Claims Adjudication (HMO Desk)</option>
+          <option value="3">Var 3: Patient 360 & Longitudinal Care Chart (Outpatient/EHR)</option>
+          <option value="4">Var 4: Instant HMO Eligibility & Provider Biometric Verification</option>
+          <option value="5">Var 5: Multi-Disciplinary Care Team Matrix & Handoff Hub</option>
+          <option value="6">Var 6: Chronic Care Management & Population Risk Radar</option>
+          <option value="7">Var 7: Pharmacy Formulary & Secondary Credential E-Prescribing</option>
+          <option value="8">Var 8: Diagnostic Lab & Imaging Order Coordination Console</option>
+          <option value="9">Var 9: Maternal & Infant Health Care Pathway (Antenatal)</option>
+          <option value="10">Var 10: Surgical Suite Pre-Op Clearance & Theatre Workflow</option>
+          <option value="11">Var 11: Corporate Employer Benefits & HMO Partnership Hub</option>
+          <option value="12">Var 12: Patient Self-Service Portal & Digital Health Wallet</option>
+          <option value="13">Var 13: Emergency Regional ICU Bed Capacity & Transfer Dispatch</option>
+          <option value="14">Var 14: Hospital Billing, Tariff Breakdown & Co-pay Settlement</option>
+          <option value="15">Var 15: Clinical Governance, Stewardship & Audit Compliance</option>
+        </select>
+      </div>
+
+      <div class="viewport-toggles">
+        <button class="vp-btn active" id="btn-desktop" onclick="setDeviceView('desktop')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Desktop (1440px)
+        </button>
+        <button class="vp-btn" id="btn-tablet" onclick="setDeviceView('tablet')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Tablet (820px)
+        </button>
+        <button class="vp-btn" id="btn-mobile" onclick="setDeviceView('mobile')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Mobile (390px)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Info ribbon displaying design principles informed by subagent research -->
+  <div class="design-meta-bar">
+    <div id="variation-description">
+      <strong>Variation Focus:</strong> Real-time clinical triage, SLA countdowns, and dual-track medical priority matrix.
+    </div>
+    <div class="meta-tags">
+      <span class="meta-badge badge-primary">Palette: Clinical Precision</span>
+      <span class="meta-badge badge-teal">Tonal Layering</span>
+      <span class="meta-badge badge-amber">Public Sans + Inter</span>
+      <span class="meta-badge badge-primary">Zero Fabrication</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SHOWCASE STAGE CANVAS
+       ============================================================ -->
+  <main class="showcase-stage">
+    <div class="stage-container">
+
+      <!-- ========================================================
+           VARIATION 1: Clinical Command Center & Triage Queue
+           ======================================================== -->
+      <div id="var-1" class="variation-block active">
+
+        <!-- DESKTOP VIEW -->
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <!-- Sidebar -->
+              <aside class="sidebar-desktop">
+                <div class="sidebar-header">
+                  <div class="sidebar-org-name">Lagos State Univ. Teaching Hosp.</div>
+                  <div class="sidebar-org-type">Hospital / Provider Workspace</div>
+                </div>
+                <nav class="sidebar-nav">
+                  <div class="sidebar-section-title">Emergency & Triage</div>
+                  <a class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Triage Command Queue
+                  </a>
+                  <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    Patient Registry
+                  </a>
+                  <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Bed Capacity (ICU/Ward)
+                  </a>
+                  <div class="sidebar-section-title">Administration</div>
+                  <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+                    HMO Pre-Auth Desk
+                  </a>
+                  <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/></svg>
+                    Staff Management
+                  </a>
+                </nav>
+              </aside>
+
+              <!-- Main Content -->
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">
+                    <span>Clinical Command</span> &bull; <strong style="color: var(--primary);">Emergency & Acute Triage</strong>
+                  </div>
+                  <div class="search-input-wrap">
+                    <svg class="search-icon-pos" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="search-input" placeholder="Search Patient by Hospital ID, Name, HMO # (Cmd+K)">
+                  </div>
+                  <div style="display:flex; align-items:center; gap: 12px;">
+                    <button class="btn btn-primary btn-sm">+ Admit / Onboard Patient</button>
+                    <div style="width: 32px; height: 32px; background: var(--surface-container-high); border-radius: 50%; display:grid; place-items:center; font-weight:700; font-size:12px; color: var(--primary);">DR</div>
+                  </div>
+                </header>
+
+                <div class="content-canvas">
+                  <!-- Metrics Row -->
+                  <div class="metric-card-grid">
+                    <div class="metric-card">
+                      <div class="metric-label">Active Triage Queue</div>
+                      <div class="metric-value">18 <span style="font-size: 14px; color: var(--error); font-weight: 600;">(4 Immediate)</span></div>
+                      <div class="metric-trend trend-down">&bull; Avg. Triage Time: 7.2 mins</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-label">ICU & Acute Bed Occupancy</div>
+                      <div class="metric-value">84%</div>
+                      <div class="metric-trend" style="color: var(--warning); font-weight: 600;">&bull; 4 of 25 beds available</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-label">HMO Instant Authorizations</div>
+                      <div class="metric-value">96.4%</div>
+                      <div class="metric-trend trend-up">&bull; Average response 42s</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-label">Doctor On-Call Shift</div>
+                      <div class="metric-value">6 Doctors</div>
+                      <div class="metric-trend" style="color: var(--secondary); font-weight: 600;">&bull; Shift: Morning Lead A</div>
+                    </div>
+                  </div>
+
+                  <!-- 3-Column Triage Workstation -->
+                  <div class="grid-3col">
+                    <!-- Left: Triage Priority Stream -->
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                      <div style="padding: 12px 14px; background: var(--surface-container-low); border-bottom: 1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;">
+                        <span class="label-caps">Triage Priority Stream</span>
+                        <span class="badge badge-suspended">4 Urgent</span>
+                      </div>
+                      <div style="display: flex; flex-direction: column;">
+                        <div style="padding: 12px; border-bottom: 1px solid #f1f5f9; background: #fff5f5; border-left: 4px solid var(--error); cursor: pointer;">
+                          <div style="display:flex; justify-content:space-between;">
+                            <strong style="font-size: 13px;">Okonkwo, Emeka</strong>
+                            <span class="badge badge-suspended" style="font-size: 10px;">LEVEL 1 - RED</span>
+                          </div>
+                          <div class="body-sm" style="color: var(--on-surface-variant); margin: 3px 0;">HOS-2026-0041 &bull; 45y M &bull; Chest Pain, Diaphoresis</div>
+                          <div class="body-sm" style="color: var(--error); font-weight: 600;">SLA Breach in: 04m 12s</div>
+                        </div>
+
+                        <div style="padding: 12px; border-bottom: 1px solid #f1f5f9; border-left: 4px solid var(--warning); cursor: pointer;">
+                          <div style="display:flex; justify-content:space-between;">
+                            <strong style="font-size: 13px;">Adeyemi, Funmilayo</strong>
+                            <span class="badge badge-pending" style="font-size: 10px;">LEVEL 2 - AMBER</span>
+                          </div>
+                          <div class="body-sm" style="color: var(--on-surface-variant); margin: 3px 0;">HOS-2026-0044 &bull; 28y F &bull; Severe Dyspnoea</div>
+                          <div class="body-sm" style="color: var(--warning); font-weight: 600;">SLA: 18m left</div>
+                        </div>
+
+                        <div style="padding: 12px; border-bottom: 1px solid #f1f5f9; border-left: 4px solid var(--secondary); cursor: pointer;">
+                          <div style="display:flex; justify-content:space-between;">
+                            <strong style="font-size: 13px;">Bello, Ibrahim</strong>
+                            <span class="badge badge-enrolled" style="font-size: 10px;">LEVEL 3 - GREEN</span>
+                          </div>
+                          <div class="body-sm" style="color: var(--on-surface-variant); margin: 3px 0;">HOS-2026-0052 &bull; 34y M &bull; Suturing Required</div>
+                          <div class="body-sm" style="color: var(--secondary); font-weight: 600;">SLA: 42m left</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Center: Patient Triage Chart & Vitals -->
+                    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+                      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+                        <div>
+                          <div class="headline-sm">Okonkwo, Emeka (MRN: HOS-2026-0041)</div>
+                          <div class="body-sm" style="color: var(--on-surface-variant);">DOB: 14 Aug 1980 (45 yrs) &bull; NHIA: 9481-0021-LA &bull; Reliance HMO Gold</div>
+                        </div>
+                        <div style="text-align: right;">
+                          <span class="badge badge-enrolled">HMO ACTIVE &bull; ELIGIBLE</span>
+                          <div class="body-sm" style="color: var(--on-surface-variant); margin-top: 4px;">Arrived: 11:42 AM via Ambulance</div>
+                        </div>
+                      </div>
+
+                      <!-- Vitals Matrix -->
+                      <div>
+                        <div class="label-caps" style="margin-bottom: 8px;">Vitals Baseline at Presentation</div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                          <div style="background: var(--surface-container-low); padding: 10px; border-radius: var(--radius); text-align: center;">
+                            <div class="label-caps" style="color: var(--on-surface-variant);">Blood Pressure</div>
+                            <div class="headline-sm" style="color: var(--error);">168/104</div>
+                            <div class="body-sm" style="color: var(--error);">Hypertensive</div>
+                          </div>
+                          <div style="background: var(--surface-container-low); padding: 10px; border-radius: var(--radius); text-align: center;">
+                            <div class="label-caps" style="color: var(--on-surface-variant);">Heart Rate</div>
+                            <div class="headline-sm" style="color: var(--warning);">112 bpm</div>
+                            <div class="body-sm" style="color: var(--warning);">Tachycardic</div>
+                          </div>
+                          <div style="background: var(--surface-container-low); padding: 10px; border-radius: var(--radius); text-align: center;">
+                            <div class="label-caps" style="color: var(--on-surface-variant);">SpO2 Saturation</div>
+                            <div class="headline-sm" style="color: var(--secondary);">96%</div>
+                            <div class="body-sm" style="color: var(--secondary);">Room Air</div>
+                          </div>
+                          <div style="background: var(--surface-container-low); padding: 10px; border-radius: var(--radius); text-align: center;">
+                            <div class="label-caps" style="color: var(--on-surface-variant);">Temperature</div>
+                            <div class="headline-sm">37.4 &deg;C</div>
+                            <div class="body-sm" style="color: var(--on-surface-variant);">Normal</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Clinical Intervention Fast Actions -->
+                      <div>
+                        <div class="label-caps" style="margin-bottom: 8px;">Immediate Clinical Orders</div>
+                        <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+                          <button class="btn btn-primary btn-sm">Stat 12-Lead ECG</button>
+                          <button class="btn btn-secondary btn-sm">Cardiac Troponin I & T</button>
+                          <button class="btn btn-secondary btn-sm">Aspirin 300mg Soluble</button>
+                          <button class="btn btn-secondary btn-sm">IV Access & Blood Panel</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Right: HMO Coordination & Bed Assignment -->
+                    <div class="card" style="padding: 14px; display:flex; flex-direction:column; gap:14px;">
+                      <div class="label-caps" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 6px;">HMO Pre-Authorization Status</div>
+                      <div style="background: rgba(0, 106, 97, 0.08); border: 1px solid rgba(0, 106, 97, 0.2); padding: 10px; border-radius: var(--radius);">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                          <strong style="color: var(--secondary); font-size: 12px;">Pre-Auth: PA-99218-LUTH</strong>
+                          <span class="badge badge-enrolled">AUTO-APPROVED</span>
+                        </div>
+                        <div class="body-sm" style="margin-top: 4px; color: var(--on-surface-variant);">
+                          Emergency Triage & Cardiac Biomarker panel authorized under Reliance Corporate Gold.
+                        </div>
+                      </div>
+
+                      <div class="label-caps" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 6px;">Assign Bed / Resuscitation Bay</div>
+                      <div class="form-group">
+                        <label class="form-label">Available Care Bay</label>
+                        <select class="form-select">
+                          <option>Resuscitation Bay 02 (Telemetry Ready)</option>
+                          <option>ICU Bed 04 (Ventilator Capable)</option>
+                          <option>Cardiac Step-Down Ward Bed 11</option>
+                        </select>
+                      </div>
+                      <button class="btn btn-primary" style="width: 100%;">Transfer to Care Bay</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLET VIEW (820px) -->
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet Viewport (820px) &bull; Collapsible Icon Strip & Touch Triage</span>
+            <div class="tablet-device">
+              <div class="tablet-shell">
+                <aside class="tablet-sidebar">
+                  <div style="width: 38px; height: 38px; background: var(--primary-container); border-radius: 8px; display:grid; place-items:center; color:#fff; font-weight:700;">CV</div>
+                  <div class="tablet-icon-btn active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div class="tablet-icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  </div>
+                  <div class="tablet-icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/></svg>
+                  </div>
+                </aside>
+
+                <main class="tablet-main">
+                  <div style="padding: 14px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                      <div class="headline-sm" style="font-size: 16px;">Triage Station 1 &bull; LUTH Emergency</div>
+                      <div class="body-sm" style="color: var(--on-surface-variant);">4 Urgent &bull; 14 Standard Queue</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm">+ Admit Patient</button>
+                  </div>
+
+                  <div style="padding: 16px; display:flex; flex-direction:column; gap:14px;">
+                    <!-- Active Patient Focus Bar -->
+                    <div class="patient-context-banner">
+                      <div class="patient-info-left">
+                        <div class="patient-avatar">OE</div>
+                        <div>
+                          <strong>Okonkwo, Emeka (45y M)</strong>
+                          <div class="body-sm" style="color: var(--on-surface-variant);">HOS-2026-0041 &bull; Reliance HMO</div>
+                        </div>
+                      </div>
+                      <div style="display:flex; gap: 8px;">
+                        <span class="badge badge-suspended">LEVEL 1 - RED</span>
+                        <span class="badge badge-enrolled">ELIGIBLE</span>
+                      </div>
+                    </div>
+
+                    <!-- Touch Vitals Grid -->
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                      <div class="card" style="padding: 10px; text-align:center;">
+                        <div class="label-caps">BP</div>
+                        <div class="headline-sm" style="color: var(--error);">168/104</div>
+                      </div>
+                      <div class="card" style="padding: 10px; text-align:center;">
+                        <div class="label-caps">HR</div>
+                        <div class="headline-sm" style="color: var(--warning);">112</div>
+                      </div>
+                      <div class="card" style="padding: 10px; text-align:center;">
+                        <div class="label-caps">SpO2</div>
+                        <div class="headline-sm" style="color: var(--secondary);">96%</div>
+                      </div>
+                      <div class="card" style="padding: 10px; text-align:center;">
+                        <div class="label-caps">Temp</div>
+                        <div class="headline-sm">37.4&deg;</div>
+                      </div>
+                    </div>
+
+                    <!-- Touch Order Actions -->
+                    <div class="card">
+                      <div class="label-caps" style="margin-bottom: 10px;">1-Tap Stat Orders</div>
+                      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <button class="btn btn-primary" style="padding: 12px;">Order Stat 12-Lead ECG</button>
+                        <button class="btn btn-teal" style="padding: 12px;">Cardiac Troponin Panel</button>
+                        <button class="btn btn-secondary" style="padding: 12px;">Administer Aspirin 300mg</button>
+                        <button class="btn btn-secondary" style="padding: 12px;">Dispatch Bay 02 Telemetry</button>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOBILE VIEW (390px) -->
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile Viewport (390px) &bull; Bottom Nav & Triage Cards</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <!-- Mobile Header -->
+                <div class="mobile-top-bar">
+                  <div class="mobile-top-header">
+                    <span style="font-weight: 700; font-size: 14px;">CareVia Triage Desk</span>
+                    <span class="badge badge-suspended">4 Urgent</span>
+                  </div>
+                  <div style="font-size: 11px; opacity: 0.85;">LUTH Acute Care &bull; Dr. Sarah Smith</div>
+                </div>
+
+                <!-- Scrollable Content -->
+                <div class="mobile-content-scroll">
+                  <!-- Patient 1 Urgent Card -->
+                  <div class="card" style="border-left: 4px solid var(--error); padding: 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                      <div>
+                        <strong style="font-size: 14px;">Okonkwo, Emeka</strong>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">HOS-0041 &bull; 45y M</div>
+                      </div>
+                      <span class="badge badge-suspended">LEVEL 1</span>
+                    </div>
+                    <div style="margin: 8px 0; background: var(--surface-container-low); padding: 8px; border-radius: var(--radius); display:flex; justify-content:space-around;">
+                      <span style="font-size: 11px;">BP: <strong style="color:var(--error);">168/104</strong></span>
+                      <span style="font-size: 11px;">HR: <strong style="color:var(--warning);">112</strong></span>
+                      <span style="font-size: 11px;">SpO2: <strong style="color:var(--secondary);">96%</strong></span>
+                    </div>
+                    <div style="display:flex; gap: 8px; margin-top: 8px;">
+                      <button class="btn btn-primary btn-sm" style="flex:1;">Stat Chart</button>
+                      <button class="btn btn-secondary btn-sm" style="flex:1;">Pre-Auth</button>
+                    </div>
+                  </div>
+
+                  <!-- Patient 2 Amber Card -->
+                  <div class="card" style="border-left: 4px solid var(--warning); padding: 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                      <div>
+                        <strong style="font-size: 14px;">Adeyemi, Funmilayo</strong>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">HOS-0044 &bull; 28y F</div>
+                      </div>
+                      <span class="badge badge-pending">LEVEL 2</span>
+                    </div>
+                    <div class="body-sm" style="color: var(--on-surface-variant); margin-top: 6px;">Severe Acute Asthma Exacerbation</div>
+                    <div style="display:flex; gap: 8px; margin-top: 8px;">
+                      <button class="btn btn-secondary btn-sm" style="flex:1;">Nebulizer Protocol</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <nav class="mobile-bottom-nav">
+                  <a class="mobile-nav-tab active">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Triage
+                  </a>
+                  <a class="mobile-nav-tab">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    Patients
+                  </a>
+                  <a class="mobile-nav-tab">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    Vitals
+                  </a>
+                  <a class="mobile-nav-tab">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Alerts
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================================
+           VARIATION 2: HMO Prior-Authorization & Claims Adjudication
+           ======================================================== -->
+      <div id="var-2" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop" style="background: #002856;">
+                <div class="sidebar-header" style="background: #001a38;">
+                  <div class="sidebar-org-name">Reliance Health HMO</div>
+                  <div class="sidebar-org-type">HMO Administration Desk</div>
+                </div>
+                <nav class="sidebar-nav">
+                  <div class="sidebar-section-title">Operations</div>
+                  <a class="nav-item active">Prior-Auth Requests (8 Pending)</a>
+                  <a class="nav-item">Tariff & Tariff Harmonization</a>
+                  <a class="nav-item">Provider Network (142 Hospitals)</a>
+                  <a class="nav-item">Enrollees & Plans</a>
+                </nav>
+              </aside>
+
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">HMO Operations &bull; <strong>Claims & Pre-Authorization Adjudication</strong></div>
+                  <span class="badge badge-pending">8 Awaiting Review &bull; Avg SLA 1h 24m</span>
+                </header>
+
+                <div class="content-canvas">
+                  <!-- Adjudication Split Screen -->
+                  <div class="grid-equal-2">
+                    <!-- Left: Provider Claim Dossier -->
+                    <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+                        <div>
+                          <strong style="font-size: 15px;">Pre-Auth Ref: PA-LAG-90214</strong>
+                          <div class="body-sm" style="color: var(--on-surface-variant);">Provider: Lagoon Hospital Ikoyi &bull; Submitted 18 mins ago</div>
+                        </div>
+                        <span class="badge badge-pending">PENDING ADJUDICATION</span>
+                      </div>
+
+                      <div style="background: var(--surface-container-low); padding: 12px; border-radius: var(--radius);">
+                        <div class="label-caps">Enrollee & Policy Verification</div>
+                        <div style="display:flex; justify-content:space-between; margin-top: 4px;">
+                          <div>
+                            <strong>Balogun, Olumide (38y M)</strong>
+                            <div class="body-sm">HMO No: HMO-REL-882914 &bull; Corporate Gold</div>
+                          </div>
+                          <div style="text-align: right;">
+                            <span class="badge badge-enrolled">ELIGIBLE &bull; 100% IN-NETWORK</span>
+                            <div class="body-sm" style="color: var(--secondary); font-weight:600;">₦1,450,000 Annual Bal. Left</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="label-caps" style="margin-bottom: 6px;">Requested Medical Procedure & Justification</div>
+                        <div style="background: #fff; border: 1px solid #e2e8f0; padding: 10px; border-radius: var(--radius);">
+                          <strong style="font-size: 13px;">Lumbar Spine MRI with Contrast (ICD-10 M54.5)</strong>
+                          <p class="body-sm" style="color: var(--on-surface-variant); margin-top: 4px;">
+                            Clinical Note: Persistent severe radicular L5 neuropathy refractory to 6 weeks conservative therapy and NSAIDs. Suspected disc herniation.
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- Bill Line Items -->
+                      <div>
+                        <div class="label-caps" style="margin-bottom: 6px;">Tariff & Charge Breakdown</div>
+                        <table class="data-table">
+                          <thead>
+                            <tr><th>Item Description</th><th>Provider Bill</th><th>HMO Tariff Cap</th><th>Coverage</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr><td>Lumbar MRI Procedure</td><td>₦120,000</td><td>₦110,000</td><td><span class="badge badge-enrolled">Approved</span></td></tr>
+                            <tr><td>Gadolinium Contrast Agent</td><td>₦35,000</td><td>₦35,000</td><td><span class="badge badge-enrolled">Approved</span></td></tr>
+                            <tr><td>Radiologist Interpretation</td><td>₦25,000</td><td>₦20,000</td><td><span class="badge badge-pending">Diff: ₦5,000</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Right: HMO Decision Console -->
+                    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+                      <div class="headline-sm" style="font-size: 17px;">Adjudication Rules Engine</div>
+
+                      <div style="background: rgba(0, 106, 97, 0.06); border: 1px solid rgba(0, 106, 97, 0.2); padding: 12px; border-radius: var(--radius); display:flex; flex-direction:column; gap:6px;">
+                        <div style="display:flex; align-items:center; gap: 8px; color: var(--secondary); font-weight: 600; font-size: 13px;">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                          Automatic Criteria Check Passed
+                        </div>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">
+                          Patient has met conservative therapy prerequisite (documented 42 days). Service falls within Tier 2 Advanced Imaging benefits.
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Authorized Copay Split</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                          <div style="background: var(--surface-container-low); padding: 8px 12px; border-radius: var(--radius);">
+                            <div class="label-caps">HMO Liability (90%)</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--primary);">₦165,000</div>
+                          </div>
+                          <div style="background: var(--surface-container-low); padding: 8px 12px; border-radius: var(--radius);">
+                            <div class="label-caps">Enrollee Copay (10%)</div>
+                            <div style="font-size: 16px; font-weight: 700; color: var(--on-surface-variant);">₦15,000</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Adjudication Comments (Transmitted to Provider)</label>
+                        <textarea class="form-input" rows="3" style="resize:none;">Authorized under corporate plan. Provider tariff adjusted to contracted schedule. Procedure code: RAD-MRI-04.</textarea>
+                      </div>
+
+                      <div style="display:flex; gap: 10px; margin-top: auto;">
+                        <button class="btn btn-teal" style="flex: 2;">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                          Approve Authorization (Issue Code)
+                        </button>
+                        <button class="btn btn-secondary" style="flex: 1;">Request Records</button>
+                        <button class="btn btn-danger" style="flex: 1;">Decline</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tablet / Mobile Wrappers -->
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet View (820px) &bull; Swipeable Claims Queue</span>
+            <div class="tablet-device" style="padding: 20px;">
+              <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                  <strong>PA-LAG-90214 &bull; Lagoon Hospital</strong>
+                  <span class="badge badge-pending">Awaiting Decision</span>
+                </div>
+                <div style="margin: 12px 0;">
+                  <div style="font-size: 14px; font-weight:600;">Balogun, Olumide (38y M) &bull; Lumbar Spine MRI</div>
+                  <div class="body-sm" style="color: var(--on-surface-variant);">Total Claim: ₦180,000 &bull; HMO Covered: ₦165,000</div>
+                </div>
+                <div style="display:flex; gap: 10px;">
+                  <button class="btn btn-teal" style="flex:1;">1-Tap Approve</button>
+                  <button class="btn btn-secondary" style="flex:1;">Query Tariff</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile View (390px) &bull; Claims Officer On-the-Go</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <div class="mobile-top-bar">
+                  <div class="mobile-top-header">
+                    <strong>HMO Approvals</strong>
+                    <span class="badge badge-pending">8 Pending</span>
+                  </div>
+                </div>
+                <div class="mobile-content-scroll">
+                  <div class="card" style="padding: 12px;">
+                    <div style="display:flex; justify-content:space-between;">
+                      <strong style="font-size: 13px;">Balogun, Olumide</strong>
+                      <span class="badge badge-enrolled">ELIGIBLE</span>
+                    </div>
+                    <div class="body-sm" style="margin: 6px 0;">Lagoon Hospital &bull; Lumbar MRI</div>
+                    <div style="font-size: 16px; font-weight:700; color:var(--primary); margin-bottom: 8px;">₦165,000</div>
+                    <div style="display:flex; gap: 6px;">
+                      <button class="btn btn-teal btn-sm" style="flex:1;">Approve</button>
+                      <button class="btn btn-secondary btn-sm" style="flex:1;">Query</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           VARIATION 3: Patient 360 & Longitudinal Care Chart
+           ======================================================== -->
+      <div id="var-3" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop">
+                <div class="sidebar-header">
+                  <div class="sidebar-org-name">St. Nicholas Hospital</div>
+                  <div class="sidebar-org-type">Clinical EHR Consultation</div>
+                </div>
+                <nav class="sidebar-nav">
+                  <div class="sidebar-section-title">Patient Chart</div>
+                  <a class="nav-item active">Summary & Timeline</a>
+                  <a class="nav-item">Vitals & Biometrics</a>
+                  <a class="nav-item">Diagnoses & Problem List</a>
+                  <a class="nav-item">E-Prescription Records</a>
+                  <a class="nav-item">Lab & Imaging Results</a>
+                </nav>
+              </aside>
+
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">EHR &bull; <strong>Patient 360 Longitudinal History</strong></div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn btn-secondary btn-sm">Print Summary</button>
+                    <button class="btn btn-primary btn-sm">+ New Consultation Note</button>
+                  </div>
+                </header>
+
+                <div class="content-canvas">
+                  <!-- Persistent Patient Context Header (Allergies + High Contrast Alert) -->
+                  <div class="patient-context-banner" style="border-left-color: var(--error);">
+                    <div class="patient-info-left">
+                      <div class="patient-avatar" style="color: var(--error);">FA</div>
+                      <div>
+                        <div style="display:flex; align-items:center; gap: 8px;">
+                          <strong style="font-size: 15px;">Fatima Abubakar (32y F)</strong>
+                          <span class="badge badge-suspended">ALLERGY: PENICILLIN (Anaphylaxis)</span>
+                        </div>
+                        <div class="body-sm" style="color: var(--on-surface-variant); margin-top: 2px;">
+                          MRN: HOS-2026-0182 &bull; Blood Group: B+ &bull; Genotype: AS &bull; AXA Mansard Corporate Gold
+                        </div>
+                      </div>
+                    </div>
+                    <div class="patient-meta-grid">
+                      <div class="patient-meta-item">
+                        <strong>Last Seen</strong>
+                        14 Jan 2026 (Dr. Danladi)
+                      </div>
+                      <div class="patient-meta-item">
+                        <strong>Chronic Index</strong>
+                        Mild Gestational HTN
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Two-Column Chart -->
+                  <div class="grid-2col">
+                    <!-- Left: Clinical Timeline & Progress Notes -->
+                    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+                      <div class="headline-sm" style="font-size: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                        Longitudinal Clinical Progress Notes
+                      </div>
+
+                      <div style="border-left: 2px solid var(--primary-container); padding-left: 14px; margin-left: 6px; display:flex; flex-direction:column; gap:14px;">
+                        <!-- Note 1 -->
+                        <div>
+                          <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size: 13px; color: var(--primary);">28 Feb 2026 &bull; Antenatal Check-up (28 Weeks)</strong>
+                            <span class="body-sm" style="color: var(--on-surface-variant);">Dr. Sarah Smith (OB/GYN)</span>
+                          </div>
+                          <p class="body-sm" style="color: var(--on-surface); margin-top: 4px;">
+                            <strong>SOAP Note:</strong> Patient reports mild ankle oedema, nil headache or visual disturbance. BP 132/86 mmHg. Fundal height 28cm concordant. FHR 144 bpm regular. Commenced on Methyldopa 250mg bd.
+                          </p>
+                        </div>
+
+                        <!-- Note 2 -->
+                        <div>
+                          <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size: 13px; color: var(--primary);">14 Jan 2026 &bull; Routine 2nd Trimester Ultrasound</strong>
+                            <span class="body-sm" style="color: var(--on-surface-variant);">Dr. T. Danladi</span>
+                          </div>
+                          <p class="body-sm" style="color: var(--on-surface); margin-top: 4px;">
+                            Single active intrauterine gestation at 22 weeks. Normal fetal anatomy survey, placenta anterior high.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Right: Active Meds & Problem List -->
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                      <div class="card">
+                        <div class="label-caps" style="margin-bottom: 10px; color: var(--primary);">Active Prescriptions</div>
+                        <div style="display:flex; flex-direction:column; gap:8px;">
+                          <div style="background: var(--surface-container-low); padding: 8px 12px; border-radius: var(--radius); display:flex; justify-content:space-between;">
+                            <div>
+                              <strong>Methyldopa 250mg</strong>
+                              <div class="body-sm" style="color: var(--on-surface-variant);">Twice daily &bull; 30 Days</div>
+                            </div>
+                            <span class="badge badge-enrolled">Active</span>
+                          </div>
+                          <div style="background: var(--surface-container-low); padding: 8px 12px; border-radius: var(--radius); display:flex; justify-content:space-between;">
+                            <div>
+                              <strong>Pregnacare Plus Iron</strong>
+                              <div class="body-sm" style="color: var(--on-surface-variant);">Once daily &bull; 90 Days</div>
+                            </div>
+                            <span class="badge badge-enrolled">Active</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="card">
+                        <div class="label-caps" style="margin-bottom: 10px;">HMO Policy Status</div>
+                        <div class="body-sm" style="display:flex; justify-content:space-between; margin-bottom: 6px;">
+                          <span>HMO Provider:</span>
+                          <strong>AXA Mansard</strong>
+                        </div>
+                        <div class="body-sm" style="display:flex; justify-content:space-between; margin-bottom: 6px;">
+                          <span>Maternity Benefit:</span>
+                          <strong style="color: var(--secondary);">Covered (100%)</strong>
+                        </div>
+                        <div class="body-sm" style="display:flex; justify-content:space-between;">
+                          <span>Delivery Pre-Auth:</span>
+                          <span class="badge badge-enrolled">Pre-Approved</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tablet / Mobile Wrappers -->
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet View (820px) &bull; Patient 360</span>
+            <div class="tablet-device" style="padding: 20px;">
+              <div class="patient-context-banner">
+                <div class="patient-info-left">
+                  <div class="patient-avatar">FA</div>
+                  <div>
+                    <strong>Fatima Abubakar (32y F)</strong>
+                    <div class="body-sm" style="color: var(--error);">ALLERGY: Penicillin</div>
+                  </div>
+                </div>
+                <span class="badge badge-enrolled">AXA Mansard Gold</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile View (390px) &bull; Doctor Patient Chart</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <div class="mobile-top-bar">
+                  <strong style="font-size: 14px;">Fatima Abubakar (32y F)</strong>
+                  <div class="body-sm" style="color: #ffdad6;">Allergy: Penicillin</div>
+                </div>
+                <div class="mobile-content-scroll">
+                  <div class="card">
+                    <div class="label-caps">Active Medications</div>
+                    <div style="margin-top: 6px;">&bull; Methyldopa 250mg bd</div>
+                    <div>&bull; Pregnacare Plus od</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           VARIATION 4: Instant HMO Eligibility & Provider Biometric
+           ======================================================== -->
+      <div id="var-4" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop">
+                <div class="sidebar-header">
+                  <div class="sidebar-org-name">Evercare Hospital Lekki</div>
+                  <div class="sidebar-org-type">Hospital Reception & Verification</div>
+                </div>
+                <nav class="sidebar-nav">
+                  <a class="nav-item active">Instant Eligibility Scanner</a>
+                  <a class="nav-item">Hospital Patient Onboarding</a>
+                  <a class="nav-item">Appointment Check-In</a>
+                </nav>
+              </aside>
+
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">Front Desk &bull; <strong>Real-time HMO Eligibility Check</strong></div>
+                  <span class="badge badge-enrolled">Connected to NHIA Central Gateway</span>
+                </header>
+
+                <div class="content-canvas">
+                  <div class="grid-equal-2">
+                    <div class="card">
+                      <div class="headline-sm" style="font-size: 16px; margin-bottom: 12px;">Query Enrollee Eligibility</div>
+                      <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label">HMO Number / Enrolment ID</label>
+                        <input type="text" class="form-input" value="HMO-HYG-190422" placeholder="e.g. HMO-123456">
+                      </div>
+                      <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label">Select Hospital / Provider Site</label>
+                        <select class="form-select">
+                          <option>Evercare Hospital Lekki (Active Provider #884)</option>
+                        </select>
+                      </div>
+                      <button class="btn btn-primary" style="width: 100%;">Run Instant Eligibility Verification</button>
+                    </div>
+
+                    <!-- Instant Verification Output Result -->
+                    <div class="card" style="background: rgba(0, 106, 97, 0.04); border: 1px solid rgba(0, 106, 97, 0.3);">
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="label-caps" style="color: var(--secondary);">Verification Status</div>
+                        <span class="badge badge-enrolled" style="font-size: 13px; padding: 4px 12px;">ELIGIBLE &bull; IN-NETWORK</span>
+                      </div>
+                      <div style="margin: 14px 0;">
+                        <div class="headline-md" style="font-size: 20px;">Nwabueze, Chiamaka</div>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">Hygeia HMO &bull; Plan: Corporate Platinum Plus</div>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">Employer: KPMG Nigeria &bull; Enrolment: ACTIVE</div>
+                      </div>
+                      <div style="border-top: 1px dashed rgba(0, 106, 97, 0.3); padding-top: 10px; display:flex; justify-content:space-between; font-size: 13px;">
+                        <span>Consultation Copay: <strong>₦0.00 (100% Covered)</strong></span>
+                        <span>Auth Code: <strong>AUT-2026-HYG-911</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet View (820px) &bull; Reception Kiosk</span>
+            <div class="tablet-device" style="padding: 24px;">
+              <div class="card" style="text-align: center; padding: 32px;">
+                <div class="headline-md">Scan Enrollee QR or Enter HMO Number</div>
+                <input type="text" class="form-input" style="max-width: 360px; margin: 16px auto; font-size: 18px; text-align:center;" value="HMO-HYG-190422">
+                <button class="btn btn-teal" style="padding: 12px 28px;">Verify Coverage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile View (390px) &bull; Mobile Gate Verification</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <div class="mobile-top-bar"><strong>Eligibility Check</strong></div>
+                <div class="mobile-content-scroll">
+                  <div class="card">
+                    <input type="text" class="form-input" placeholder="HMO ID..." style="margin-bottom: 8px;">
+                    <button class="btn btn-primary" style="width:100%;">Verify</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           VARIATION 5: Multi-Disciplinary Care Team Matrix & Handoff
+           ======================================================== -->
+      <div id="var-5" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop">
+                <div class="sidebar-header">
+                  <div class="sidebar-org-name">Reddington Multi-Specialist</div>
+                  <div class="sidebar-org-type">Specialist Handoff Hub</div>
+                </div>
+                <nav class="sidebar-nav">
+                  <a class="nav-item active">Inter-Specialty Handoffs</a>
+                  <a class="nav-item">Internal Referrals</a>
+                  <a class="nav-item">MDT Meeting Schedules</a>
+                </nav>
+              </aside>
+
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">Coordination &bull; <strong>Multi-Disciplinary Team (MDT) Board</strong></div>
+                  <button class="btn btn-primary btn-sm">+ Initiate Specialist Referral</button>
+                </header>
+
+                <div class="content-canvas">
+                  <!-- Kanban Handoff Columns -->
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                    <!-- Col 1: Pending Triage & Consultation -->
+                    <div class="card" style="background: var(--surface-container-low); padding: 12px;">
+                      <div class="label-caps" style="margin-bottom: 8px;">Requested Referrals (3)</div>
+                      <div class="card" style="margin-bottom: 10px;">
+                        <strong style="font-size: 13px;">Adeleke, Babatunde</strong>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">Cardiology &rarr; Nephrology</div>
+                        <div class="body-sm" style="margin-top: 4px;">Reason: Diabetic Nephropathy Stage 3</div>
+                        <div style="margin-top: 8px; display:flex; justify-content:space-between;">
+                          <span class="badge badge-pending">ROUTINE</span>
+                          <button class="btn btn-secondary btn-sm">Accept Handoff</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Col 2: In-Review / Diagnostic Phase -->
+                    <div class="card" style="background: var(--surface-container-low); padding: 12px;">
+                      <div class="label-caps" style="margin-bottom: 8px;">MDT Active Evaluation (2)</div>
+                      <div class="card">
+                        <strong style="font-size: 13px;">Eze, Chinyere</strong>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">Oncology &rarr; Surgical &rarr; Pathology</div>
+                        <div class="body-sm" style="margin-top: 4px;">Breast Core Biopsy review scheduled today at 2 PM.</div>
+                        <div style="margin-top: 8px;">
+                          <span class="badge badge-suspended">URGENT CASE</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Col 3: Coordinated / Discharged -->
+                    <div class="card" style="background: var(--surface-container-low); padding: 12px;">
+                      <div class="label-caps" style="margin-bottom: 8px;">Care Plan Finalized (4)</div>
+                      <div class="card">
+                        <strong style="font-size: 13px;">Danjuma, Mohammed</strong>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">Orthopaedics &rarr; Physiotherapy</div>
+                        <div class="body-sm" style="color: var(--secondary); font-weight:600; margin-top:4px;">Post-op Rehab Protocol Active</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet View (820px) &bull; Specialist Board</span>
+            <div class="tablet-device" style="padding: 20px;">
+              <div class="headline-sm" style="margin-bottom: 12px;">Specialist Referral Roster</div>
+              <div class="card">
+                <strong>Adeleke, Babatunde &bull; Card &rarr; Nephrology</strong>
+                <p class="body-sm">Diabetic Nephropathy Stage 3. Accept handoff?</p>
+                <div style="margin-top: 8px;"><button class="btn btn-primary btn-sm">Accept</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile View (390px) &bull; Referral Alert</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <div class="mobile-top-bar"><strong>Referral Notifications</strong></div>
+                <div class="mobile-content-scroll">
+                  <div class="card">
+                    <strong style="font-size: 13px;">Nephrology Request</strong>
+                    <div class="body-sm">Adeleke, B. &bull; St. Nicholas Hospital</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           VARIATION 6: Chronic Care Management & Population Health
+           ======================================================== -->
+      <div id="var-6" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop" style="background: #002856;">
+                <div class="sidebar-header"><div class="sidebar-org-name">CareVia Population Health</div></div>
+                <nav class="sidebar-nav">
+                  <a class="nav-item active">Chronic Disease Cohorts</a>
+                  <a class="nav-item">Hypertension Registry</a>
+                  <a class="nav-item">Diabetes Glycemic Index</a>
+                  <a class="nav-item">Sickle Cell Warriors Portal</a>
+                </nav>
+              </aside>
+
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">Population Health &bull; <strong>Cohort Risk Stratification</strong></div>
+                  <button class="btn btn-primary btn-sm">Generate Outreach Campaign</button>
+                </header>
+
+                <div class="content-canvas">
+                  <div class="metric-card-grid">
+                    <div class="metric-card">
+                      <div class="metric-label">Enrolled Chronic Cohort</div>
+                      <div class="metric-value">4,120 Patients</div>
+                      <div class="metric-trend trend-up">78% Well-Controlled</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-label">Medication Adherence Rate</div>
+                      <div class="metric-value">91.2%</div>
+                      <div class="metric-trend trend-up">&bull; Automatic SMS Refill Active</div>
+                    </div>
+                    <div class="metric-card">
+                      <div class="metric-label">High-Risk Cohort (HbA1c > 9.0)</div>
+                      <div class="metric-value" style="color: var(--error);">142 Patients</div>
+                      <div class="metric-trend" style="color: var(--error); font-weight:600;">Flagged for Case Manager</div>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="label-caps" style="margin-bottom: 10px;">High-Risk Patient Action Registry</div>
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Patient Name</th><th>HMO & Policy</th><th>Condition</th><th>Last Metric</th><th>Case Manager</th><th>Action</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Aliyu, Garba</strong><br><span class="body-sm" style="color:var(--on-surface-variant);">HOS-0921</span></td>
+                          <td>AXA Mansard (P-991)</td>
+                          <td>Type 2 Diabetes</td>
+                          <td><span class="badge badge-suspended">HbA1c: 10.4%</span></td>
+                          <td>Nurse Joy (LUTH)</td>
+                          <td><button class="btn btn-secondary btn-sm">Call Patient</button></td>
+                        </tr>
+                        <tr>
+                          <td><strong>Oladipo, Victoria</strong><br><span class="body-sm" style="color:var(--on-surface-variant);">HOS-1102</span></td>
+                          <td>Reliance HMO Gold</td>
+                          <td>Stage 2 Hypertension</td>
+                          <td><span class="badge badge-pending">BP: 162/98</span></td>
+                          <td>Dr. Sarah Smith</td>
+                          <td><button class="btn btn-secondary btn-sm">Refill Titration</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet View (820px) &bull; Population Radar</span>
+            <div class="tablet-device" style="padding: 20px;">
+              <div class="headline-sm">Cohort Management</div>
+              <div class="card" style="margin-top: 12px;">
+                <strong>Aliyu, Garba &bull; HbA1c: 10.4%</strong>
+                <p class="body-sm">Requires home visit / insulin counseling.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile View (390px) &bull; Case Manager Mobile</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <div class="mobile-top-bar"><strong>Chronic Care Case Log</strong></div>
+                <div class="mobile-content-scroll">
+                  <div class="card">
+                    <strong style="font-size: 13px;">Aliyu, Garba</strong>
+                    <div style="color: var(--error); font-weight:700;">HbA1c: 10.4%</div>
+                    <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;">1-Tap Call</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           VARIATION 7: Pharmacy Formulary & E-Prescription
+           ======================================================== -->
+      <div id="var-7" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop">
+                <div class="sidebar-header"><div class="sidebar-org-name">CareVia Clinical Pharmacy</div></div>
+                <nav class="sidebar-nav">
+                  <a class="nav-item active">Secure E-Prescribing</a>
+                  <a class="nav-item">Formulary & Generics</a>
+                  <a class="nav-item">Doctor Verification Log</a>
+                </nav>
+              </aside>
+
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop">
+                  <div class="breadcrumbs">Clinical Console &bull; <strong>Doctor Prescription Signing</strong></div>
+                  <span class="badge badge-enrolled">Secondary Auth Encryption Active</span>
+                </header>
+
+                <div class="content-canvas">
+                  <div class="patient-context-banner">
+                    <div class="patient-info-left">
+                      <div class="patient-avatar">CN</div>
+                      <div>
+                        <strong>Chidi Nnamdi (36y M)</strong>
+                        <div class="body-sm" style="color: var(--on-surface-variant);">HOS-0082 &bull; Hygeia Platinum</div>
+                      </div>
+                    </div>
+                    <div>Diagnosis: <strong>Acute Bacterial Bronchitis (J20.8)</strong></div>
+                  </div>
+
+                  <div class="grid-2col">
+                    <div class="card">
+                      <div class="headline-sm" style="font-size: 16px; margin-bottom: 12px;">Electronic Prescription Details</div>
+                      <div class="form-group" style="margin-bottom: 10px;">
+                        <label class="form-label">Medication Name</label>
+                        <input type="text" class="form-input" value="Azithromycin 500mg Tablets">
+                      </div>
+                      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div class="form-group">
+                          <label class="form-label">Dosage</label>
+                          <input type="text" class="form-input" value="500mg">
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label">Frequency</label>
+                          <input type="text" class="form-input" value="Once daily">
+                        </div>
+                      </div>
+                      <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label">Duration</label>
+                        <input type="text" class="form-input" value="3 days">
+                      </div>
+
+                      <!-- Secondary Doctor Credential Verification (Exact Backend Requirement) -->
+                      <div style="background: var(--surface-container-low); border: 1px solid #cbd5e1; padding: 14px; border-radius: var(--radius);">
+                        <div class="label-caps" style="color: var(--primary);">Secondary Security Authorization</div>
+                        <p class="body-sm" style="color: var(--on-surface-variant); margin: 4px 0 10px;">
+                          Doctor password required to cryptographically sign and lock this medical order.
+                        </p>
+                        <div class="form-group">
+                          <label class="form-label">Doctor Password</label>
+                          <input type="password" class="form-input" placeholder="Enter your credentials to confirm...">
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 12px; width: 100%;">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                          Digitally Sign & Transmit to Pharmacy
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="card">
+                      <div class="label-caps" style="margin-bottom: 8px;">HMO Formulary Coverage</div>
+                      <div style="background: rgba(0, 106, 97, 0.08); padding: 12px; border-radius: var(--radius); margin-bottom: 12px;">
+                        <span class="badge badge-enrolled">100% IN-FORMULARY</span>
+                        <div class="body-sm" style="margin-top: 6px;">Azithromycin 500mg is on Hygeia Tier 1 formulary. No co-payment required.</div>
+                      </div>
+                      <div class="label-caps" style="margin-bottom: 6px;">Drug-Drug Interactions</div>
+                      <div class="body-sm" style="color: var(--secondary); font-weight:600;">&bull; No adverse interactions detected with active patient profile.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper tablet-wrapper">
+          <div class="tablet-frame-wrapper">
+            <span class="device-header-pill">Tablet View (820px) &bull; Doctor Rx Pad</span>
+            <div class="tablet-device" style="padding: 24px;">
+              <div class="card">
+                <div class="headline-sm">Prescribe Azithromycin 500mg</div>
+                <div class="body-sm" style="margin: 12px 0;">Once daily &bull; 3 Days &bull; For: Chidi Nnamdi</div>
+                <input type="password" class="form-input" placeholder="Doctor Password" style="margin-bottom: 12px;">
+                <button class="btn btn-teal" style="width: 100%;">Confirm & Sign</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrapper mobile-wrapper">
+          <div class="mobile-frame-wrapper">
+            <span class="device-header-pill">Mobile View (390px) &bull; Doctor Quick Sign</span>
+            <div class="mobile-device">
+              <div class="device-notch"><div class="device-speaker"></div></div>
+              <div class="mobile-shell">
+                <div class="mobile-top-bar"><strong>Sign Prescription</strong></div>
+                <div class="mobile-content-scroll">
+                  <div class="card">
+                    <strong>Azithromycin 500mg</strong>
+                    <div class="body-sm">Chidi Nnamdi</div>
+                    <input type="password" class="form-input" placeholder="Password" style="margin: 8px 0;">
+                    <button class="btn btn-primary btn-sm" style="width:100%;">Sign</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           VARIATION 8: Diagnostic Lab & Imaging Coordination
+           ======================================================== -->
+      <div id="var-8" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">CareVia Diagnostic Labs</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">Diagnostics &bull; <strong>Pathology & Radiology Worklist</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Accession #</th><th>Patient</th><th>Investigation</th><th>HMO Status</th><th>Specimen Status</th><th>Action</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>LAB-9041</strong></td>
+                          <td>Adeyemi, Tunde</td>
+                          <td>Full Blood Count + Genotype</td>
+                          <td><span class="badge badge-enrolled">Approved</span></td>
+                          <td><span class="badge badge-pending">Analyzing</span></td>
+                          <td><button class="btn btn-secondary btn-sm">Enter Results</button></td>
+                        </tr>
+                        <tr>
+                          <td><strong>RAD-3312</strong></td>
+                          <td>Okoro, Blessing</td>
+                          <td>Chest X-Ray (PA View)</td>
+                          <td><span class="badge badge-enrolled">Approved</span></td>
+                          <td><span class="badge badge-success">Completed</span></td>
+                          <td><button class="btn btn-primary btn-sm">View PACS</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Lab Tablet Worklist</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Lab Scanner</strong></div></div></div></div></div>
+      </div>
+
+      <!-- ========================================================
+           VARIATIONS 9 TO 15
+           ======================================================== -->
+
+      <!-- VAR 9: Maternal & Infant Health -->
+      <div id="var-9" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">Maternal & Child Health</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">Antenatal Pathway &bull; <strong>Maternal Passport</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <div class="headline-sm">Antenatal Milestone & Vaccine Tracker (National NPI Schedule)</div>
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:16px;">
+                      <div class="card"><div class="label-caps">BCG & OPV-0</div><span class="badge badge-enrolled">Completed at Birth</span></div>
+                      <div class="card"><div class="label-caps">Penta 1 & Rota 1</div><span class="badge badge-enrolled">Completed (6 wks)</span></div>
+                      <div class="card"><div class="label-caps">Penta 2</div><span class="badge badge-pending">Due: 14 Mar 2026</span></div>
+                      <div class="card"><div class="label-caps">Measles 1</div><span class="badge badge-neutral">Scheduled 9 Mos</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Antenatal Tablet</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Baby Vaccination Passport</strong></div></div></div></div></div>
+      </div>
+
+      <!-- VAR 10: Surgical Pathway & Pre-Op -->
+      <div id="var-10" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">Surgical Care Coordination</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">Theatre Suite &bull; <strong>Pre-Op Clearance Checklist</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <div class="headline-sm">Pre-Operative Readiness Verification (Patient: B. Lawal)</div>
+                    <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                      <div>&bull; Anaesthetic Clearance: <span class="badge badge-enrolled">ASA II Approved</span></div>
+                      <div>&bull; Blood Bank Cross-Match: <span class="badge badge-enrolled">2 Units Packed RBCs Reserved</span></div>
+                      <div>&bull; HMO Surgical Authorization: <span class="badge badge-enrolled">PA-SURG-881 Verified</span></div>
+                      <div>&bull; Informed Consent Signed: <span class="badge badge-enrolled">Digital Copy Attached</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Theatre Nurse Checklist</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Surgeon On-Call</strong></div></div></div></div></div>
+      </div>
+
+      <!-- VAR 11: Corporate Employer Benefits -->
+      <div id="var-11" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">Acme Industries HR</div><div class="sidebar-org-type">Employer Workspace</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">Corporate Health &bull; <strong>HMO Partnerships & Enrollees</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <div class="headline-sm">Active HMO Corporate Partnerships</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; background:var(--surface-container-low); padding:12px; border-radius:var(--radius);">
+                      <div><strong>Hygeia HMO &bull; Corporate Gold Health Plan</strong><div class="body-sm">480 Employees &bull; 920 Dependents Enrolled</div></div>
+                      <span class="badge badge-enrolled">PARTNERSHIP ACTIVE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Employer Tablet Dashboard</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Employee HMO Card</strong></div></div></div></div></div>
+      </div>
+
+      <!-- VAR 12: Patient Self-Service Portal & Digital Health Wallet -->
+      <div id="var-12" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">CareVia Patient Portal</div><div class="sidebar-org-type">Personal Health Record</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">My Health &bull; <strong>Welcome, Kazeem</strong></div></header>
+                <div class="content-canvas">
+                  <!-- Digital Health Insurance Card -->
+                  <div style="background: linear-gradient(135deg, var(--primary), var(--primary-container)); color:#fff; border-radius:12px; padding:24px; max-width:440px; box-shadow:0 8px 24px rgba(0,52,111,0.3);">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="font-weight:700; font-size:16px;">Reliance Health HMO</span>
+                      <span class="badge" style="background:#fff; color:var(--primary);">GOLD TIER</span>
+                    </div>
+                    <div style="margin: 24px 0 12px;">
+                      <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; opacity:0.8;">Policy Holder</div>
+                      <div style="font-size:18px; font-weight:700;">Kazeem Oluwanifemi</div>
+                      <div style="font-size:13px; opacity:0.9;">HMO #: HMO-REL-2026-8841</div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.8;">
+                      <span>Valid Thru: 12/2026</span>
+                      <span>Primary Site: LUTH</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Patient Tablet Health Hub</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>My Digital HMO Card</strong></div><div class="mobile-content-scroll"><div class="card" style="background:var(--primary); color:#fff;"><strong>Kazeem O.</strong><div>HMO-REL-8841</div></div></div></div></div></div></div>
+      </div>
+
+      <!-- VAR 13: Emergency Regional ICU Bed Capacity -->
+      <div id="var-13" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">Lagos State Emergency Hub</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">State Operations &bull; <strong>Real-time Regional Bed & ICU Capacity</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <table class="data-table">
+                      <thead><tr><th>Facility</th><th>Total Beds</th><th>ICU Available</th><th>Ventilators</th><th>Oxygen Reserve</th><th>Dispatch</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>LUTH Idi-Araba</strong></td><td>450</td><td><span class="badge badge-enrolled">3 Available</span></td><td>2 Free</td><td>98% Full</td><td><button class="btn btn-primary btn-sm">Route Ambulance</button></td></tr>
+                        <tr><td><strong>LASUTH Ikeja</strong></td><td>380</td><td><span class="badge badge-suspended">0 Beds (Full)</span></td><td>0 Free</td><td>92% Full</td><td><button class="btn btn-secondary btn-sm" disabled>Diverted</button></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Emergency Dispatcher Tablet</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Paramedic Bed Finder</strong></div></div></div></div></div>
+      </div>
+
+      <!-- VAR 14: Hospital Billing, Tariff & Co-pay Settlement -->
+      <div id="var-14" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">Hospital Revenue Desk</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">Finance &bull; <strong>HMO Claims Reconciliation & Tariff Audit</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <div class="headline-sm">Discharge Bill & Co-Pay Reconciliation (Patient: O. Ade)</div>
+                    <div style="margin-top:14px;">
+                      <table class="data-table">
+                        <thead><tr><th>Service Category</th><th>Gross Charge</th><th>HMO Contracted Tariff</th><th>Patient Copay (10%)</th></tr></thead>
+                        <tbody>
+                          <tr><td>Inpatient Bed (3 Days)</td><td>₦90,000</td><td>₦75,000</td><td>₦7,500</td></tr>
+                          <tr><td>Surgical Procedure</td><td>₦250,000</td><td>₦220,000</td><td>₦22,000</td></tr>
+                          <tr><td>Pharmacy & Disposables</td><td>₦65,000</td><td>₦60,000</td><td>₦6,000</td></tr>
+                          <tr style="background:var(--surface-container-low); font-weight:700;"><td>Total Settlement</td><td>₦405,000</td><td>₦355,000 (HMO Pays)</td><td style="color:var(--primary);">₦35,500 (Paid by POS)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Billing Tablet</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Patient Bill Payment</strong></div></div></div></div></div>
+      </div>
+
+      <!-- VAR 15: Clinical Governance, Stewardship & Audit Compliance -->
+      <div id="var-15" class="variation-block">
+        <div class="frame-wrapper desktop-wrapper active">
+          <div class="desktop-frame">
+            <div class="variation-desktop-layout">
+              <aside class="sidebar-desktop"><div class="sidebar-header"><div class="sidebar-org-name">Medical Directorate</div></div></aside>
+              <div class="main-area-desktop">
+                <header class="top-nav-desktop"><div class="breadcrumbs">Governance &bull; <strong>Antibiotic Stewardship & Clinical Audit</strong></div></header>
+                <div class="content-canvas">
+                  <div class="card">
+                    <div class="headline-sm">WHO Access, Watch, Reserve (AWaRe) Antibiotic Metric</div>
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top:14px;">
+                      <div class="card"><div class="label-caps">ACCESS (First-line)</div><div class="headline-md" style="color:var(--secondary);">68%</div><div class="body-sm">Meets WHO >60% Target</div></div>
+                      <div class="card"><div class="label-caps">WATCH (Caution)</div><div class="headline-md" style="color:var(--warning);">27%</div><div class="body-sm">Requires Peer Review</div></div>
+                      <div class="card"><div class="label-caps">RESERVE (Last Resort)</div><div class="headline-md" style="color:var(--error);">5%</div><div class="body-sm">Infectious Disease Pre-Auth Needed</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-wrapper tablet-wrapper"><div class="tablet-frame-wrapper"><div class="tablet-device" style="padding:20px;"><strong>Clinical Auditor Tablet</strong></div></div></div>
+        <div class="frame-wrapper mobile-wrapper"><div class="mobile-frame-wrapper"><div class="mobile-device"><div class="mobile-shell"><div class="mobile-top-bar"><strong>Incident Reporter</strong></div></div></div></div></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Javascript for Instant Interactive Switching -->
+  <script>
+    const descriptions = {
+      "1": "<strong>Variation 1: Clinical Command Center & Triage Queue</strong> — Live emergency triage, vital sign baselines, SLA countdowns, and instant bay allocation for acute care.",
+      "2": "<strong>Variation 2: HMO Prior-Authorization & Claims Adjudication Desk</strong> — Dual-pane adjudication with contracted tariff validation, co-pay split logic, and pre-auth authorization codes.",
+      "3": "<strong>Variation 3: Unified Patient 360 & Longitudinal Care Chart</strong> — Persistent patient safety banner (Allergy alerts, blood group), longitudinal SOAP notes, and active medication reconciliation.",
+      "4": "<strong>Variation 4: Instant HMO Eligibility & Provider Biometric Verification</strong> — Real-time NHIA gateway query, in-network validation, and zero-fabrication co-pay calculations.",
+      "5": "<strong>Variation 5: Multi-Disciplinary Care Team Matrix & Referral Coordination</strong> — Inter-specialty handoff board, MDT oncology reviews, and shared diagnostic attachments.",
+      "6": "<strong>Variation 6: Chronic Disease Management & Population Risk Radar</strong> — Cohort risk stratification (HbA1c & BP trackers), SMS adherence automation, and case manager outreach queues.",
+      "7": "<strong>Variation 7: Pharmacy Formulary & E-Prescription Authorization Console</strong> — Cryptographic secondary password credential verification for doctors with live HMO formulary coverage checks.",
+      "8": "<strong>Variation 8: Diagnostic Labs & Imaging Coordination Hub</strong> — Central pathology and radiology worklists with specimen accession tracking and PACS viewer integration.",
+      "9": "<strong>Variation 9: Maternal & Infant Health Care Pathway</strong> — Longitudinal antenatal gestation milestones and National Primary Immunization (NPI) passport.",
+      "10": "<strong>Variation 10: Surgical Care Pathway & Pre-Operative Clearance</strong> — Multi-point anaesthetic, blood bank, and HMO pre-authorization checklists prior to theatre transfer.",
+      "11": "<strong>Variation 11: Corporate Employer Benefits & HMO Partnership Hub</strong> — Enterprise HR healthcare overview, corporate tier allocation, and dependent management.",
+      "12": "<strong>Variation 12: Patient Self-Service Portal & Digital Health Wallet</strong> — Clean patient consumer portal with digital HMO membership card and prescription refill tracking.",
+      "13": "<strong>Variation 13: Emergency Regional ICU Bed Capacity & Transfer Dispatch</strong> — Real-time regional facility bed board (ICU/Ventilators) and ambulance routing.",
+      "14": "<strong>Variation 14: Hospital Billing, Tariff & Co-pay Settlement Console</strong> — Transparent bill breakdown: gross hospital bill, HMO negotiated tariff deduction, and patient co-pay split.",
+      "15": "<strong>Variation 15: Clinical Governance, Stewardship & Audit Compliance</strong> — WHO AWaRe antibiotic stewardship metrics, readmission rates, and peer-reviewed safety reporting."
+    };
+
+    function switchVariation(varId) {
+      document.querySelectorAll('.variation-block').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`var-${varId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+      const descEl = document.getElementById('variation-description');
+      if (descEl && descriptions[varId]) {
+        descEl.innerHTML = descriptions[varId];
+      }
+    }
+
+    function setDeviceView(view) {
+      document.querySelectorAll('.vp-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`btn-${view}`).classList.add('active');
+
+      document.querySelectorAll('.desktop-wrapper').forEach(el => {
+        el.style.display = (view === 'desktop') ? 'block' : 'none';
+      });
+      document.querySelectorAll('.tablet-wrapper').forEach(el => {
+        el.style.display = (view === 'tablet') ? 'block' : 'none';
+      });
+      document.querySelectorAll('.mobile-wrapper').forEach(el => {
+        el.style.display = (view === 'mobile') ? 'block' : 'none';
+      });
+    }
+
+    // Initialize default view
+    setDeviceView('desktop');
+  </script>
+</body>
+</html>

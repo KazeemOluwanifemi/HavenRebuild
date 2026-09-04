@@ -16,7 +16,7 @@ import {
 export const sendVerificationEmail = async (name, email, verificationToken) => {
   try {
     const emailData = {
-      subject: `Verify Your Haven Email [${verificationToken}]`,
+      subject: `Verify Your CareVia Email [${verificationToken}]`,
       htmlContent: verificationEmailTemplate(name, verificationToken),
       sender,
       to: [{ email, name }],
@@ -38,7 +38,7 @@ export const sendVerificationEmail = async (name, email, verificationToken) => {
 export const sendWelcomeEmail = async (email, name, accountType = "PATIENT") => {
   try {
     const emailData = {
-      subject: "Welcome to Haven Healthcare",
+      subject: "Welcome to CareVia Healthcare",
       htmlContent: welcomeEmailTemplate(name, accountType),
       sender,
       to: [{ email, name }],
@@ -59,7 +59,7 @@ export const sendWelcomeEmail = async (email, name, accountType = "PATIENT") => 
 export const sendPasswordResetEmail = async (name, email, resetURL) => {
   try {
     const emailData = {
-      subject: "Reset Your Haven Account Password",
+      subject: "Reset Your CareVia Account Password",
       htmlContent: resetPasswordTemplate(name, resetURL),
       sender,
       to: [{ email, name }],
@@ -80,7 +80,7 @@ export const sendPasswordResetEmail = async (name, email, resetURL) => {
 export const sendResetSuccessEmail = async (email, name) => {
   try {
     const emailData = {
-      subject: "Your Haven Password Was Successfully Changed",
+      subject: "Your CareVia Password Was Successfully Changed",
       htmlContent: resetSuccessTemplate(name),
       sender,
       to: [{ email, name }],
@@ -101,7 +101,7 @@ export const sendResetSuccessEmail = async (email, name) => {
 export const sendStaffInvitationEmail = async (email, orgName, role, inviteURL) => {
   try {
     const emailData = {
-      subject: `Invitation: Join ${orgName} on Haven as ${role}`,
+      subject: `Invitation: Join ${orgName} on CareVia as ${role}`,
       htmlContent: staffInvitationTemplate(orgName, role, inviteURL),
       sender,
       to: [{ email }],

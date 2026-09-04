@@ -19,6 +19,6 @@ export const transactionalEmailsApi = {
 };
 
 export const sender = {
-  email: process.env.BREVO_EMAIL || "notifications@havenhealth.com",
-  name: "Haven Health",
+  email: process.env.BREVO_EMAIL || "notifications@carevia.ng",
+  name: "CareVia",
 };

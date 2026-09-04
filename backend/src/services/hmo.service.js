@@ -41,7 +41,10 @@ export const listHmoPlansService = async (hmoId) => {
  */
 export const requestEmployerPartnershipService = async (hmoId, employerId) => {
   if (hmoId === employerId) {
-    throw new AppError("Cannot create a partnership with the same organization", 400);
+    throw new AppError(
+      "Cannot create a partnership with the same organization",
+      400,
+    );
   }
 
   const [hmo, employer] = await Promise.all([
@@ -68,10 +71,16 @@ export const requestEmployerPartnershipService = async (hmoId, employerId) => {
 
   if (existing) {
     if (existing.status === "ACTIVE") {
-      throw new AppError("An active partnership already exists between these organizations", 409);
+      throw new AppError(
+        "An active partnership already exists between these organizations",
+        409,
+      );
     }
     if (existing.status === "PENDING") {
-      throw new AppError("A partnership request is already pending review", 409);
+      throw new AppError(
+        "A partnership request is already pending review",
+        409,
+      );
     }
     // If REJECTED, allow re-requesting
     return await prisma.employerHMO.update({
@@ -102,7 +111,7 @@ export const requestEmployerPartnershipService = async (hmoId, employerId) => {
       hmo.name,
       employer.name,
       "Corporate Healthcare",
-      responseUrl
+      responseUrl,
     );
   }
 
@@ -112,7 +121,11 @@ export const requestEmployerPartnershipService = async (hmoId, employerId) => {
 /**
  * Employer responds to partnership request (ACCEPT / REJECT)
  */
-export const respondEmployerPartnershipService = async (employerId, partnershipId, status) => {
+export const respondEmployerPartnershipService = async (
+  employerId,
+  partnershipId,
+  status,
+) => {
   const partnership = await prisma.employerHMO.findFirst({
     where: {
       id: partnershipId,
@@ -126,7 +139,10 @@ export const respondEmployerPartnershipService = async (employerId, partnershipI
   });
 
   if (!partnership) {
-    throw new AppError("Pending partnership request not found for this employer", 404);
+    throw new AppError(
+      "Pending partnership request not found for this employer",
+      404,
+    );
   }
 
   return await prisma.employerHMO.update({
@@ -140,9 +156,7 @@ export const respondEmployerPartnershipService = async (employerId, partnershipI
  */
 export const listPartnershipsService = async (orgId, orgType) => {
   const whereClause =
-    orgType === "HMO"
-      ? { hmoId: orgId }
-      : { employerId: orgId };
+    orgType === "HMO" ? { hmoId: orgId } : { employerId: orgId };
 
   return await prisma.employerHMO.findMany({
     where: whereClause,
@@ -203,7 +217,14 @@ export const connectProviderService = async (hmoId, providerId) => {
     },
     include: {
       provider: {
-        select: { id: true, name: true, email: true, phone: true, city: true, state: true },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          city: true,
+          state: true,
+        },
       },
     },
   });
@@ -217,7 +238,15 @@ export const listHmoProvidersService = async (hmoId) => {
     where: { hmoId },
     include: {
       provider: {
-        select: { id: true, name: true, email: true, phone: true, address: true, city: true, state: true },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          address: true,
+          city: true,
+          state: true,
+        },
       },
     },
     orderBy: { createdAt: "desc" },
@@ -227,7 +256,10 @@ export const listHmoProvidersService = async (hmoId) => {
 /**
  * 4. Enroll Patient in HMO Plan under Employer Partnership
  */
-export const enrollPatientService = async (hmoId, { patientId, employerHmoId, planId, hmoNumber }) => {
+export const enrollPatientService = async (
+  hmoId,
+  { patientId, employerHmoId, planId, hmoNumber },
+) => {
   // Validate active partnership
   const partnership = await prisma.employerHMO.findUnique({
     where: { id: employerHmoId },
@@ -239,7 +271,10 @@ export const enrollPatientService = async (hmoId, { patientId, employerHmoId, pl
   }
 
   if (partnership.status !== "ACTIVE") {
-    throw new AppError("Cannot enroll under an inactive or pending employer partnership", 400);
+    throw new AppError(
+      "Cannot enroll under an inactive or pending employer partnership",
+      400,
+    );
   }
 
   // Validate plan belongs to this HMO and is active
@@ -266,8 +301,7 @@ export const enrollPatientService = async (hmoId, { patientId, employerHmoId, pl
 
   // Generate unique hmoNumber if not supplied
   const generatedHmoNumber =
-    hmoNumber ||
-    `HMO-${hmoId}-${Math.floor(100000 + Math.random() * 900000)}`;
+    hmoNumber || `HMO-${hmoId}-${Math.floor(100000 + Math.random() * 900000)}`;
 
   // Verify hmoNumber uniqueness
   const existingHmoNumber = await prisma.hMOEnrollment.findUnique({
@@ -333,7 +367,13 @@ export const listHmoEnrollmentsService = async (hmoId, { search }) => {
     where,
     include: {
       patient: {
-        select: { id: true, firstName: true, lastName: true, email: true, phone: true },
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          phone: true,
+        },
       },
       plan: {
         select: { id: true, name: true },

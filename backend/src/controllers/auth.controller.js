@@ -2,6 +2,7 @@ import {
   signUpSchema,
   loginSchema,
   verifyEmailSchema,
+  resendVerificationSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
 } from "../schema/auth.schema.js";
@@ -9,6 +10,7 @@ import {
   signupService,
   loginService,
   verifyEmailService,
+  resendVerificationService,
   forgotPasswordService,
   resetPasswordService,
 } from "../services/auth.service.js";
@@ -37,7 +39,7 @@ export const signupController = async (req, res, next) => {
     const newUser = await signupService(validateData.data);
     res.status(201).json({
       success: true,
-      message: "user created successfully",
+      message: "user created successfully. Verification email sent.",
       data: newUser,
     });
   } catch (error) {
@@ -96,6 +98,30 @@ export const verifyEmailController = async (req, res, next) => {
   }
 };
 
+// resendVerification
+export const resendVerificationController = async (req, res, next) => {
+  try {
+    const validateData = resendVerificationSchema.safeParse(req.body);
+    if (!validateData.success) {
+      throw new AppError(
+        "invalid input data",
+        422,
+        validateData.error.flatten(),
+      );
+    }
+
+    const result = await resendVerificationService(validateData.data);
+
+    res.status(200).json({
+      success: true,
+      message: result.message,
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // forgotPassword
 export const forgotPasswordController = async (req, res, next) => {
   try {
@@ -112,11 +138,8 @@ export const forgotPasswordController = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-
       message: "password reset token generated successfully",
-
       data: result,
-
     });
   } catch (error) {
     next(error);

@@ -6,6 +6,7 @@ import { Prisma } from "../generated/prisma/client.ts";
 import { AppError } from "./../utils/AppError.js";
 import { v4 as uuidv4 } from "uuid";
 import { generateCookies } from "../utils/cookies.js";
+import { sendVerificationEmail } from "../../email/email.js";
 
 const sanitizeUser = (user) => {
   const {
@@ -46,6 +47,10 @@ export const signupService = async ({
         verificationTokenExpiry,
       },
     });
+
+    // Send verification email via CareVia mailer
+    await sendVerificationEmail(firstName, email, verificationToken);
+
     return sanitizeUser(newUser);
   } catch (error) {
     console.error("Signup service error:", error);
@@ -131,6 +136,64 @@ export const verifyEmailService = async ({ token, email }) => {
     if (error instanceof AppError) {
       throw error;
     }
+    throw new AppError("internal server error", 500);
+  }
+};
+
+// resendVerification service with 60 seconds cooldown limit
+export const resendVerificationService = async ({ email }) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!user) {
+      throw new AppError("User with this email does not exist", 404);
+    }
+
+    if (user.isEmailVerified) {
+      throw new AppError("Email is already verified", 400);
+    }
+
+    // Check 60-second cooldown time limit
+    if (user.verificationTokenExpiry) {
+      const tokenIssuedAt =
+        user.verificationTokenExpiry.getTime() - 10 * 60 * 1000;
+      const elapsedMs = Date.now() - tokenIssuedAt;
+      if (elapsedMs < 60 * 1000) {
+        const remainingSeconds = Math.ceil((60 * 1000 - elapsedMs) / 1000);
+        throw new AppError(
+          `Please wait ${remainingSeconds} seconds before requesting a new verification code`,
+          429,
+        );
+      }
+    }
+
+    const verificationToken = String(
+      Math.floor(100000 + Math.random() * 900000),
+    );
+    const verificationTokenExpiry = new Date(Date.now() + 10 * 60 * 1000);
+
+    await prisma.user.update({
+      where: { id: user.id },
+      data: {
+        verificationToken,
+        verificationTokenExpiry,
+      },
+    });
+
+    // Send verification email
+    await sendVerificationEmail(user.firstName, user.email, verificationToken);
+
+    return {
+      message: "Verification code resent successfully",
+      email: user.email,
+    };
+  } catch (error) {
+    if (error instanceof AppError) {
+      throw error;
+    }
+    console.error("Resend verification service error:", error);
     throw new AppError("internal server error", 500);
   }
 };
