@@ -19,12 +19,7 @@ app.use(
     origin: (origin, callback) => {
       const isLocalhost =
         !origin || /^https?:\/\/localhost(?::\d+)?$/.test(origin);
-      const isBoltPreview = origin?.endsWith(
-        ".local-credentialless.webcontainer-api.io",
-      );
-      const isPublishedBoltApp =
-        origin === "https://haven-healthcare-pla-wgoa.bolt.host";
-      callback(null, isLocalhost || isBoltPreview || isPublishedBoltApp);
+      const isProductionURL = "https://haven-rebuild-frontend.vercel.app/login";
     },
     credentials: true,
   }),
