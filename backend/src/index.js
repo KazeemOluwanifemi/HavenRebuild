@@ -41,6 +41,6 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || "8030";
 
-app.listen(PORT, () => {
-  console.log(`server running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`server running on 0.0.0.0:${PORT}`);
 });
