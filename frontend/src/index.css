@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-light-surface text-light-on-surface font-body;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-elevated;
+  }
+  .field-input {
+    @apply w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant/60 font-body text-body-md transition-colors duration-state-change focus:outline-none focus:ring-2;
+    @apply border-light-outline-variant focus:border-light-primary focus:ring-light-primary/20;
+  }
+  .field-input-error {
+    @apply border-light-error focus:border-light-error focus:ring-light-error/20;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed font-label text-label-lg;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/40 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed font-label text-label-lg;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-error text-light-on-error hover:bg-light-error/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error focus-visible:ring-offset-2 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed font-label text-label-lg;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-gutter-xs min-h-[36px] px-gutter-md rounded font-label text-label-md text-light-primary hover:bg-light-primary-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/40 transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label text-label-sm border;
+  }
+}

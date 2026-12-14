@@ -2,10 +2,13 @@ import { ZodError } from "zod";
 import { AppError } from "../utils/AppError.js";
 
 export const errorHandler = (error, req, res, next) => {
+    console.error("Error encountered:", error);
+
     if (error instanceof AppError) {
         return res.status(error.statusCode).json({
             success: false,
             message: error.message,
+            ...(error.details ? { errors: error.details } : {})
         });
     }
 
