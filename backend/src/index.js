@@ -19,7 +19,9 @@ app.use(
     origin: (origin, callback) => {
       const isLocalhost =
         !origin || /^https?:\/\/localhost(?::\d+)?$/.test(origin);
-      const isProductionURL = "https://haven-rebuild-frontend.vercel.app/login";
+      const isProductionURL =
+        origin === "https://hvn-rebuild-frontend.vercel.app";
+      callback(null, isLocalhost || isProductionURL);
     },
     credentials: true,
   }),
@@ -41,6 +43,6 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || "8030";
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`server running on 0.0.0.0:${PORT}`);
+app.listen(PORT, () => {
+  console.log(`server running on: ${PORT}`);
 });
