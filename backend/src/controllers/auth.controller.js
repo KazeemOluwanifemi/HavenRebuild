@@ -2,6 +2,7 @@ import {
   signUpSchema,
   loginSchema,
   verifyEmailSchema,
+  resendVerificationEmailSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
 } from "../schema/auth.schema.js";
@@ -9,6 +10,7 @@ import {
   signupService,
   loginService,
   verifyEmailService,
+  resendVerificationEmailService,
   forgotPasswordService,
   resetPasswordService,
 } from "../services/auth.service.js";
@@ -26,7 +28,6 @@ const getCookieOptions = () => ({
 // signup
 export const signupController = async (req, res, next) => {
   try {
-    console.log("signup controller reached")
     const validateData = signUpSchema.safeParse(req.body);
     if (!validateData.success) {
       throw new AppError(
@@ -35,12 +36,11 @@ export const signupController = async (req, res, next) => {
         validateData.error.flatten(),
       );
     }
-    const newUser = await signupService(validateData.data);
-    console.log("signup service reached")
-    res.status(201).json({
+    const pendingSignup = await signupService(validateData.data);
+    res.status(202).json({
       success: true,
-      message: "user created successfully",
-      data: newUser,
+      message: "Verification email sent. Verify your email to create your account.",
+      data: pendingSignup,
     });
   } catch (error) {
     next(error);
@@ -92,6 +92,28 @@ export const verifyEmailController = async (req, res, next) => {
       success: true,
       message: "email verified successfully",
       data: updatedUser,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const resendVerificationEmailController = async (req, res, next) => {
+  try {
+    const validateData = resendVerificationEmailSchema.safeParse(req.body);
+    if (!validateData.success) {
+      throw new AppError(
+        "invalid input data",
+        422,
+        validateData.error.flatten(),
+      );
+    }
+
+    await resendVerificationEmailService(validateData.data);
+    res.status(200).json({
+      success: true,
+      message: "If an account is awaiting verification for that email, a new verification email has been sent.",
+      data: null,
     });
   } catch (error) {
     next(error);

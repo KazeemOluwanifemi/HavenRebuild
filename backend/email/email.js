@@ -27,8 +27,7 @@ export const sendVerificationEmail = async (name, email, verificationToken) => {
     return data;
   } catch (err) {
     console.error("[Brevo] Verification email error:", err?.response?.body || err);
-    // Don't crash auth flow if mailer fails in dev, but log error
-    return null;
+    throw err;
   }
 };
 

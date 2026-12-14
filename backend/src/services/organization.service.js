@@ -62,6 +62,7 @@ export const getUserWorkspacesService = async (userId) => {
           type: true,
           email: true,
           phone: true,
+          address: true,
           city: true,
           state: true,
           isActive: true,
