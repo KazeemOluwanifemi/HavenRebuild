@@ -187,10 +187,13 @@ function InvitedSignup({ details, token }: { details: InvitationDetails; token: 
   if (done) {
     return (
       <div className="flex flex-col gap-gutter-md">
-        <Alert variant="success" title="You're all set">
-          Your member account was created with {email.trim()}. Verify your email if asked, then sign in.
+        <Alert variant="success" title="Verify your email to finish">
+          We sent a verification code to {email.trim()}. Your member account and organization membership will be created after
+          you verify your email.
         </Alert>
-        <Link to="/login" className="btn-primary text-center">Sign in</Link>
+        <Link to="/verify-email" state={{ email: email.trim() }} className="btn-primary text-center">
+          Enter verification code
+        </Link>
       </div>
     );
   }
@@ -201,6 +204,7 @@ function InvitedSignup({ details, token }: { details: InvitationDetails; token: 
         Finish setting up your member account for {details.organizationName ?? 'your organization'}. Use the invited email
         shown above.
       </Alert>
+      {error && <Alert variant="error" onClose={() => setError('')}>{error}</Alert>}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
         <TextField label="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} error={fieldErrors.firstName} />
         <TextField label="Last name" value={lastName} onChange={(e) => setLastName(e.target.value)} error={fieldErrors.lastName} />

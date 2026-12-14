@@ -183,13 +183,13 @@ function SignUpPanel() {
 
   if (done) {
     return (
-      <section aria-label="Account created" className="flex flex-col gap-gutter-lg">
+      <section aria-label="Verify your new account" className="flex flex-col gap-gutter-lg">
         <h1 className="font-headline text-headline-md text-light-on-surface">Check your inbox</h1>
-        <Alert variant="success" title="Account created">
-          We sent a verification link to {email.trim()}. Open it to verify your email, or paste the token below.
+        <Alert variant="success" title="Verification email sent">
+          We sent a verification code to {email.trim()}. Your account will be created after you verify your email.
         </Alert>
         <div className="flex flex-col gap-gutter-sm">
-          <Button onClick={() => navigate('/verify-email', { state: { email: email.trim() } })}>Verify email</Button>
+          <Button onClick={() => navigate('/verify-email', { state: { email: email.trim() } })}>Enter verification code</Button>
           <Button variant="secondary" onClick={() => navigate('/login')}>Back to sign in</Button>
         </div>
       </section>

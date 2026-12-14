@@ -20,6 +20,9 @@ const sanitizeUser = (user) => {
   return sanitized;
 };
 
+const createVerificationToken = () => String(crypto.randomInt(100000, 1000000));
+const verificationTokenExpiry = () => new Date(Date.now() + 10 * 60 * 1000);
+
 // signup service
 export const signupService = async ({
   firstName,
@@ -31,10 +34,19 @@ export const signupService = async ({
 }) => {
   try {
     const normalizedEmail = email.toLowerCase().trim();
-    let invitation;
+    await prisma.pendingSignup.deleteMany({
+      where: { verificationTokenExpiry: { lt: new Date() } },
+    });
+    const existingUser = await prisma.user.findUnique({
+      where: { email: normalizedEmail },
+    });
+
+    if (existingUser) {
+      throw new AppError("An account with this email already exists", 409);
+    }
 
     if (invitationToken) {
-      invitation = await prisma.organizationInvitation.findUnique({
+      const invitation = await prisma.organizationInvitation.findUnique({
         where: { token: invitationToken },
       });
 
@@ -52,47 +64,38 @@ export const signupService = async ({
       }
     }
 
-    const salt = 12;
-    const passwordHash = await bcrypt.hash(password, salt);
-    const verificationToken = String(
-      Math.floor(100000 + Math.random() * 900000),
-    );
-    const verificationTokenExpiry = new Date(Date.now() + 10 * 60 * 1000);
-    const newUser = await prisma.user.create({
-      data: {
-        uuid: uuidv4(),
+    const passwordHash = await bcrypt.hash(password, 12);
+    const verificationToken = createVerificationToken();
+    const pendingSignup = await prisma.pendingSignup.upsert({
+      where: { email: normalizedEmail },
+      create: {
         firstName,
         lastName,
         email: normalizedEmail,
-        accountType,
         password: passwordHash,
+        accountType,
+        invitationToken: invitationToken || null,
         verificationToken,
-        verificationTokenExpiry,
+        verificationTokenExpiry: verificationTokenExpiry(),
+      },
+      update: {
+        firstName,
+        lastName,
+        password: passwordHash,
+        accountType,
+        invitationToken: invitationToken || null,
+        verificationToken,
+        verificationTokenExpiry: verificationTokenExpiry(),
       },
     });
 
-    if (invitation) {
-      await prisma.$transaction([
-        prisma.organizationMember.create({
-          data: {
-            userId: newUser.id,
-            organizationId: invitation.organizationId,
-            role: invitation.role,
-            status: "ACTIVE",
-          },
-        }),
-        prisma.organizationInvitation.update({
-          where: { id: invitation.id },
-          data: { status: "ACCEPTED" },
-        }),
-      ]);
-    }
+    await sendVerificationEmail(
+      `${pendingSignup.firstName} ${pendingSignup.lastName}`.trim(),
+      pendingSignup.email,
+      verificationToken,
+    );
 
-    const userName = `${newUser.firstName} ${newUser.lastName}`.trim();
-    await sendVerificationEmail(userName, newUser.email, verificationToken);
-
-    console.log("user data persisted and sanitized")
-    return sanitizeUser(newUser);
+    return { email: pendingSignup.email };
   } catch (error) {
     console.error("Signup service error:", error);
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
@@ -115,11 +118,15 @@ export const signupService = async ({
 export const loginService = async ({ email, password }, res) => {
   try {
     const user = await prisma.user.findUnique({
-      where: { email },
+      where: { email: email.toLowerCase().trim() },
     });
 
     if (!user) {
       throw new AppError("Invalid email or password", 401);
+    }
+
+    if (!user.isEmailVerified) {
+      throw new AppError("Please verify your email before signing in", 403);
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
@@ -144,17 +151,97 @@ export const loginService = async ({ email, password }, res) => {
 // verifyEmail service
 export const verifyEmailService = async ({ token, email }) => {
   try {
-    const whereClause = email
-      ? { email, verificationToken: token }
-      : { verificationToken: token };
-
-    const user = await prisma.user.findFirst({
-      where: whereClause,
+    const normalizedEmail = email?.toLowerCase().trim();
+    const pendingSignup = await prisma.pendingSignup.findFirst({
+      where: {
+        verificationToken: token,
+        ...(normalizedEmail ? { email: normalizedEmail } : {}),
+      },
     });
 
-    if (!user) {
-      throw new AppError("Invalid or expired verification token", 400);
+    if (pendingSignup) {
+      if (new Date() > new Date(pendingSignup.verificationTokenExpiry)) {
+        throw new AppError("Verification token has expired", 400);
+      }
+
+      let invitation = null;
+      if (pendingSignup.invitationToken) {
+        invitation = await prisma.organizationInvitation.findUnique({
+          where: { token: pendingSignup.invitationToken },
+        });
+
+        if (
+          !invitation ||
+          invitation.status !== "PENDING" ||
+          new Date() > new Date(invitation.expiresAt) ||
+          invitation.email.toLowerCase() !== pendingSignup.email
+        ) {
+          throw new AppError("Invitation is invalid or has expired", 400);
+        }
+      }
+
+      const user = await prisma.$transaction(async (tx) => {
+        if (invitation) {
+          const acceptedInvitation = await tx.organizationInvitation.updateMany({
+            where: {
+              id: invitation.id,
+              status: "PENDING",
+              expiresAt: { gt: new Date() },
+            },
+            data: { status: "ACCEPTED" },
+          });
+          if (acceptedInvitation.count !== 1) {
+            throw new AppError("Invitation is invalid or has expired", 400);
+          }
+        }
+
+        const createdUser = await tx.user.create({
+          data: {
+            uuid: uuidv4(),
+            firstName: pendingSignup.firstName,
+            lastName: pendingSignup.lastName,
+            email: pendingSignup.email,
+            accountType: pendingSignup.accountType,
+            password: pendingSignup.password,
+            isEmailVerified: true,
+          },
+        });
+
+        if (invitation) {
+          await tx.organizationMember.create({
+            data: {
+              userId: createdUser.id,
+              organizationId: invitation.organizationId,
+              role: invitation.role,
+              status: "ACTIVE",
+            },
+          });
+        }
+
+        const consumedSignup = await tx.pendingSignup.deleteMany({
+          where: {
+            id: pendingSignup.id,
+            verificationToken: token,
+            verificationTokenExpiry: { gt: new Date() },
+          },
+        });
+        if (consumedSignup.count !== 1) {
+          throw new AppError("Invalid or expired verification token", 400);
+        }
+        return createdUser;
+      });
+
+      return sanitizeUser(user);
     }
+
+    const user = await prisma.user.findFirst({
+      where: {
+        verificationToken: token,
+        ...(normalizedEmail ? { email: normalizedEmail } : {}),
+      },
+    });
+
+    if (!user) throw new AppError("Invalid or expired verification token", 400);
 
     if (
       user.verificationTokenExpiry &&
@@ -177,7 +264,62 @@ export const verifyEmailService = async ({ token, email }) => {
     if (error instanceof AppError) {
       throw error;
     }
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      throw new AppError("An account with this email already exists", 409);
+    }
     throw new AppError("internal server error", 500);
+  }
+};
+
+export const resendVerificationEmailService = async ({ email }) => {
+  try {
+    const normalizedEmail = email.toLowerCase().trim();
+    const pendingSignup = await prisma.pendingSignup.findUnique({
+      where: { email: normalizedEmail },
+    });
+
+    if (pendingSignup) {
+      const verificationToken = createVerificationToken();
+      const updatedSignup = await prisma.pendingSignup.update({
+        where: { id: pendingSignup.id },
+        data: {
+          verificationToken,
+          verificationTokenExpiry: verificationTokenExpiry(),
+        },
+      });
+
+      await sendVerificationEmail(
+        `${updatedSignup.firstName} ${updatedSignup.lastName}`.trim(),
+        updatedSignup.email,
+        verificationToken,
+      );
+      return;
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { email: normalizedEmail },
+    });
+    if (!user || user.isEmailVerified) return;
+
+    const verificationToken = createVerificationToken();
+    await prisma.user.update({
+      where: { id: user.id },
+      data: {
+        verificationToken,
+        verificationTokenExpiry: verificationTokenExpiry(),
+      },
+    });
+    await sendVerificationEmail(
+      `${user.firstName} ${user.lastName}`.trim(),
+      user.email,
+      verificationToken,
+    );
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    throw new AppError("Unable to resend verification email", 500);
   }
 };
 

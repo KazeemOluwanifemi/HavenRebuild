@@ -36,6 +36,23 @@ model User {
   @@map("users")
 }
 
+model PendingSignup {
+  id                      Int         @id @default(autoincrement())
+  firstName               String
+  lastName                String
+  email                   String      @unique
+  password                String
+  accountType             AccountType
+  invitationToken         String?
+  verificationToken       String      @unique
+  verificationTokenExpiry DateTime
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+
+  @@index([verificationTokenExpiry])
+  @@map("pending_signups")
+}
+
 model OrganizationMember {
   id   Int    @id @default(autoincrement())
   uuid String @unique @default(uuid()) @db.Uuid

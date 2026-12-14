@@ -2,7 +2,9 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import {
   clearSession,
   getStoredUser,
+  getStoredWorkspace,
   getToken,
+  setStoredWorkspace,
 } from './api';
 import type { AuthUser, Workspace } from './services';
 
@@ -21,11 +23,13 @@ const SessionContext = createContext<SessionState | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => getToken());
   const [user, setUserState] = useState<AuthUser | null>(() => getStoredUser<AuthUser>());
-  const [workspace, setWorkspace] = useState<Workspace | null>(null);
+  const [workspace, setWorkspace] = useState<Workspace | null>(() => getStoredWorkspace<Workspace>());
 
   const signIn = useCallback((newToken: string, nextUser?: AuthUser) => {
     setToken(newToken);
     setUserState(nextUser ?? null);
+    setWorkspace(null);
+    setStoredWorkspace(null);
   }, []);
 
   const signOut = useCallback(() => {
@@ -36,7 +40,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setUser = useCallback((next: AuthUser | null) => setUserState(next), []);
-  const selectWorkspace = useCallback((next: Workspace | null) => setWorkspace(next), []);
+  const selectWorkspace = useCallback((next: Workspace | null) => {
+    setWorkspace(next);
+    setStoredWorkspace(next);
+  }, []);
 
   const value = useMemo(
     () => ({ token, user, workspace, signIn, signOut, setUser, selectWorkspace }),

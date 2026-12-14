@@ -24,9 +24,7 @@ export default function WorkspaceHubPage() {
       try {
         const data = await orgService.myWorkspaces();
         if (!active) return;
-        const rec = (data && typeof data === 'object' && !Array.isArray(data) ? data : {}) as Record<string, unknown>;
-        const list = Array.isArray(data) ? (data as Workspace[]) : Array.isArray(rec.organizations) ? (rec.organizations as Workspace[]) : [];
-        setWorkspaces(list);
+        setWorkspaces(data);
       } catch (err) {
         if (active) setError(apiErrorMessage(err));
       } finally {
@@ -196,9 +194,7 @@ function CreateWorkspaceForm({ onCreated }: { onCreated: (org: Workspace) => voi
     setBusy(true);
     try {
       await orgService.createWorkspace({ ...form, name: form.name.trim() });
-      const data = await orgService.myWorkspaces();
-      const rec = (data && typeof data === 'object' && !Array.isArray(data) ? data : {}) as Record<string, unknown>;
-      const list = Array.isArray(data) ? (data as Workspace[]) : Array.isArray(rec.organizations) ? (rec.organizations as Workspace[]) : [];
+      const list = await orgService.myWorkspaces();
       const created = [...list].sort((a, b) => b.id - a.id)[0];
       if (created) onCreated(created);
     } catch (err) {

@@ -5,6 +5,9 @@
  * Usage: node scripts/test-mvp.js
  */
 
+import "dotenv/config";
+import pg from "pg";
+
 const BASE_URL = process.env.BACKEND_URL || "http://localhost:8030";
 
 async function request(endpoint, options = {}) {
@@ -62,7 +65,38 @@ async function runE2ETest() {
       password: doctorPassword,
     },
   });
-  assert(signup.status === 201, "Admin/Doctor user created successfully");
+  assert(signup.status === 202, "Signup requests email verification");
+
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is required to verify the signup flow in this test");
+  }
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  let verificationToken;
+  try {
+    const userBeforeVerification = await pool.query(
+      'SELECT "id" FROM "users" WHERE "email" = $1',
+      [doctorEmail],
+    );
+    assert(userBeforeVerification.rowCount === 0, "Signup does not create a user before email verification");
+
+    const pendingSignup = await pool.query(
+      'SELECT "verificationToken" FROM "pending_signups" WHERE "email" = $1',
+      [doctorEmail],
+    );
+    verificationToken = pendingSignup.rows[0]?.verificationToken;
+  } finally {
+    await pool.end();
+  }
+  assert(Boolean(verificationToken), "Signup stores a pending verification request");
+
+  const verification = await request("/api/v1/auth/verify-email", {
+    method: "POST",
+    body: { email: doctorEmail, token: verificationToken },
+  });
+  assert(
+    verification.status === 200 && verification.data.data.isEmailVerified,
+    "Email verification creates a verified user",
+  );
 
   const login = await request("/api/v1/auth/login", {
     method: "POST",

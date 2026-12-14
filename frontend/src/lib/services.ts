@@ -27,6 +27,15 @@ export type Workspace = {
   memberRole?: MemberRole;
 };
 
+type WorkspaceMembership = {
+  organizationId: number;
+  organizationName: string;
+  organizationType: OrgType;
+  role: MemberRole;
+  status: string;
+  details?: Partial<Workspace>;
+};
+
 export type Invitation = {
   id: number;
   email: string;
@@ -106,6 +115,9 @@ export const authService = {
   async verifyEmail(input: { token: string; email?: string }) {
     return api.post<unknown>('/api/v1/auth/verify-email', input);
   },
+  async resendVerificationEmail(email: string) {
+    return api.post<unknown>('/api/v1/auth/resend-verification-email', { email });
+  },
   async forgotPassword(input: { email: string }) {
     return api.post<unknown>('/api/v1/auth/forgot-password', input);
   },
@@ -136,9 +148,20 @@ export const orgService = {
     return api.post<unknown>('/api/v1/organization/create', input);
   },
   async myWorkspaces() {
-    return api.get<{ organizationId: number; organizations?: Workspace[] } | Workspace[]>(
-      '/api/v1/organization/my-workspaces'
-    );
+    const memberships = await api.get<WorkspaceMembership[]>('/api/v1/organization/my-workspaces');
+    return memberships
+      .filter((membership) => membership.status === 'ACTIVE')
+      .map((membership): Workspace => ({
+        id: membership.organizationId,
+        name: membership.organizationName,
+        orgType: membership.organizationType,
+        role: membership.role,
+        email: membership.details?.email,
+        phone: membership.details?.phone,
+        address: membership.details?.address,
+        city: membership.details?.city,
+        state: membership.details?.state,
+      }));
   },
   async orgDetails(orgId: number) {
     return api.get<Workspace>(`/api/v1/organization/${orgId}`);

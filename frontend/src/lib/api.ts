@@ -2,6 +2,7 @@ const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.repl
 
 const TOKEN_KEY = 'haven.auth.token';
 const USER_KEY = 'haven.auth.user';
+const WORKSPACE_KEY = 'haven.auth.workspace';
 
 export type ApiEnvelope<T> = {
   success: boolean;
@@ -48,10 +49,29 @@ export function getStoredUser<T>(): T | null {
   }
 }
 
+export function getStoredWorkspace<T>(): T | null {
+  try {
+    const raw = window.sessionStorage.getItem(WORKSPACE_KEY);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredWorkspace(workspace: unknown | null): void {
+  try {
+    if (workspace) window.sessionStorage.setItem(WORKSPACE_KEY, JSON.stringify(workspace));
+    else window.sessionStorage.removeItem(WORKSPACE_KEY);
+  } catch {
+    // storage unavailable (private mode): workspace selection stays in memory only
+  }
+}
+
 export function clearSession(): void {
   try {
     window.sessionStorage.removeItem(TOKEN_KEY);
     window.sessionStorage.removeItem(USER_KEY);
+    window.sessionStorage.removeItem(WORKSPACE_KEY);
   } catch {
     // ignore
   }
